@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Should the Fouled Player Take the Penalty Himself? · Renball</title>
-<meta name="description" content="A player gets fouled by the GK and walks straight to the spot. Should he? One-tailed two-proportion z-test across the top 5 European leagues.">
+<meta name="description" content="A player wins a penalty and walks straight to the spot. Should he? 3,535 penalties across the top 5 European leagues, tested.">
 <link rel="canonical" href="https://renball.com/projects/01-penalty-analysis/analysis.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -178,7 +178,7 @@
   table.proj td.lowpower { color: var(--text-muted); font-style: italic; }
 
   /* ─── Forest plot (robustness checks) ─── */
-  .forest-wrap { position: relative; height: 430px; }
+  .forest-wrap { position: relative; height: 470px; }
 
   /* ─── Wide tables scroll inside their own box on phones ─── */
   .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
@@ -188,7 +188,7 @@
     body { padding: 2rem 1.25rem 3rem; }
     .matrix-2x2 { grid-template-columns: 140px 1fr 1fr; }
     .matrix-2x2 .cell .rate { font-size: 1.8rem; }
-    .forest-wrap { height: 480px; }
+    .forest-wrap { height: 540px; }
   }
 </style>
 </head>
@@ -206,10 +206,9 @@
   </div>
   <h1>Should the Fouled Player Take the Penalty <em>Himself</em>?</h1>
   <p style="color: var(--text-secondary); font-size: 1.1rem; max-width: 720px; line-height: 1.7;">
-    A player gets fouled by the goalkeeper in the box. He picks himself up, dusts off, and walks to the spot.
-    Should he? Theory says no: physically jarred, emotionally agitated, while the keeper across from him has
-    every reason to be locked in. A one-tailed z-test across the top 5 European leagues asks whether the data
-    backs the case for handing the ball to a designated specialist.
+    A player is fouled in the box, picks himself up and walks to the spot. Old football wisdom says take the ball
+    off him: he's sore, he's wound up, he wants it too much. We put that to the test on every penalty we could trace
+    in Europe's top 5 leagues over seven seasons.
   </p>
 </header>
 
@@ -239,12 +238,12 @@
   </div>
   <div class="stat-box">
     <div class="stat-value" id="stat-treatment">…</div>
-    <div class="stat-label">Treatment · GK Fouled Taker</div>
+    <div class="stat-label">Fouled Player Took It</div>
     <div class="stat-sub" id="stat-treatment-sub"></div>
   </div>
   <div class="stat-box">
     <div class="stat-value" id="stat-control">…</div>
-    <div class="stat-label">Control · All Other Penalties</div>
+    <div class="stat-label">All Other Penalties</div>
     <div class="stat-sub" id="stat-control-sub"></div>
   </div>
 </div>
@@ -252,22 +251,20 @@
 <section class="proj">
   <h2>Overview</h2>
   <p>
-    It happens often: a player gets fouled in the box by the goalkeeper, picks himself up, and walks straight
-    to the spot. The question for the bench is whether that's a good idea. Theory says no: the just-fouled
-    player is <strong>physically jarred and emotionally agitated</strong>, while the keeper across from him
-    has just committed a foul that elevated his afternoon into a high-leverage moment and is locked in.
-    The taker should hand the ball to a designated specialist.
+    It happens all the time: a player is brought down in the box, picks himself up and walks straight to the spot.
+    The question for the bench is whether that's a good idea. The old wisdom says no: he is <strong>physically
+    jarred and emotionally agitated</strong>, so a team-mate should take it.
   </p>
   <p>
-    The test isolates exactly that scenario (<strong>GK caused the foul AND the fouled player took the
-    penalty himself</strong>) and compares the conversion rate against every other penalty in scope. Because
-    the theory predicts conversion drops in this specific situation, the test is one-tailed.
+    The test compares every penalty <strong>the fouled player took himself</strong> with every other penalty in
+    scope. Because the theory predicts a drop, the test is one-tailed. The sharpest version of the theory, where
+    the goalkeeper himself made the foul and has something to put right, gets its own section below.
   </p>
   <p>
     The question is an old one. <a href="https://gmds2006.imise.uni-leipzig.de/Abstracts/29.pdf" target="_blank" rel="noopener" style="color: var(--accent);">Kuß, Kluttig and Stoll</a>
     tested the German saying that the fouled player should never take the penalty himself on 835 Bundesliga penalties
-    (1993 to 2005): 72.6% scored by the fouled player, 74.6% by others, no link found. They counted a foul by any
-    opponent. This study covers five leagues and narrows the question to fouls by the goalkeeper.
+    (1993 to 2005): 72.6% scored by the fouled player, 74.6% by others, no link found. This study asks the same
+    question of five leagues in recent seasons, and adds a separate look at fouls by the goalkeeper.
   </p>
 </section>
 
@@ -277,10 +274,10 @@
   <p><strong>Competitions:</strong> Premier League, La Liga, Serie A, Bundesliga, Ligue 1.</p>
   <p><strong>Sample:</strong> <span id="sample-text">[loading]</span></p>
   <p><strong>Unit of analysis:</strong> one penalty. <span id="linkage-text">[loading]</span></p>
-  <p><strong>Treatment:</strong> linked penalties where the goalkeeper conceded the foul (<code style="color:var(--accent)">PKcon=1</code>) <em>and</em> the player taking the penalty (<code style="color:var(--accent)">PKatt=1</code>) was also the player who won it (<code style="color:var(--accent)">PKwon=1</code>).</p>
-  <p><strong>Control:</strong> every other linked penalty: the GK conceded but someone else took it, an outfielder conceded (any taker), or no foul was recorded (e.g. handball).</p>
-  <p><strong>Test:</strong> one-tailed two-proportion z-test (<code style="color:var(--accent)">statsmodels.proportions_ztest(alternative='smaller')</code>) with α = 0.05, plus Wilson 95% CIs on each proportion and a Newcombe 95% CI on the difference.</p>
-  <p><strong>Checks:</strong> three alternative control groups, two sensitivity samples, a logistic regression that accounts for who takes the kick, an equivalence test and a Bayesian version of the comparison, each explained in plain words below, in full in the <a href="methodology.html" style="color: var(--accent);">methodology</a>.</p>
+  <p><strong>Treatment:</strong> linked penalties where the player taking the kick (<code style="color:var(--accent)">PKatt=1</code>) was also the player who won it (<code style="color:var(--accent)">PKwon=1</code>), whoever made the foul.</p>
+  <p><strong>Control:</strong> every other linked penalty: a team-mate took it, or no fouled player was recorded (e.g. handball).</p>
+  <p><strong>Test:</strong> one-tailed two-proportion z-test (<code style="color:var(--accent); overflow-wrap:anywhere">statsmodels.proportions_ztest(alternative='smaller')</code>) with α = 0.05, plus Wilson 95% CIs on each proportion and a Newcombe 95% CI on the difference.</p>
+  <p><strong>Checks:</strong> two alternative control groups, four sensitivity samples, a logistic regression that accounts for who takes the kick, a comparison of players with themselves, an equivalence test and a Bayesian version of the comparison, each explained in plain words below, in full in the <a href="methodology.html" style="color: var(--accent);">methodology</a>.</p>
 </section>
 
 <section class="proj">
@@ -307,7 +304,7 @@
   <div class="hypothesis-box">
     <div><strong>H₀:</strong> conversion_treatment = conversion_control</div>
     <div><strong>H₁:</strong> conversion_treatment &lt; conversion_control &nbsp;<em>(one-tailed, lower)</em></div>
-    <div style="margin-top: 0.4rem; color: var(--text-muted);">Why one-tailed: the theory predicts a <em>directional</em> drop (hurt + agitated taker, motivated GK). A two-tailed test would dilute power against an asymmetric prediction.</div>
+    <div style="margin-top: 0.4rem; color: var(--text-muted);">Why one-tailed: the theory predicts a <em>directional</em> drop (a hurt, agitated taker). A two-tailed test would dilute power against an asymmetric prediction.</div>
   </div>
   <div class="chart-wrap">
     <canvas id="chart-primary" height="320"></canvas>
@@ -316,7 +313,7 @@
   <div class="test-result" id="primary-result">
     <div><div class="label">Treatment rate</div><div class="value accent" id="p-rate-t">…</div><div class="stat-sub" id="p-ci-t"></div></div>
     <div><div class="label">Control rate</div><div class="value accent" id="p-rate-c">…</div><div class="stat-sub" id="p-ci-c"></div></div>
-    <div><div class="label">Δ (pp)</div><div class="value" id="p-diff">…</div><div class="stat-sub" id="p-diff-ci"></div></div>
+    <div><div class="label">Δ (pp)</div><div class="value" id="p-diff" data-verify-path="$.primary.test.rate_diff_pp">…</div><div class="stat-sub" id="p-diff-ci"></div></div>
     <div><div class="label">Z-statistic</div><div class="value" id="p-z">…</div></div>
     <div><div class="label">P-value (one-tailed)</div><div class="value" id="p-p">…</div><div class="stat-sub" id="p-p-two"></div></div>
     <div><div class="label">Verdict (α=0.05)</div><div class="value muted" id="p-verdict">…</div></div>
@@ -351,7 +348,7 @@
 
 <section class="proj">
   <span class="hypothesis-pill">Bounding the null</span>
-  <h2>What "not significant" means here</h2>
+  <h2>How big could the effect still be?</h2>
   <p>"Not significant" is not the same as "no effect". Three ways to put a size on what the data can and can't rule out:</p>
   <div class="stats-row">
     <div class="stat-box">
@@ -361,7 +358,7 @@
     </div>
     <div class="stat-box">
       <div class="stat-value" id="null-tost" data-verify-path="$.robustness.tost.smallest_margin_pp">…</div>
-      <div class="stat-label">Biggest drop the data can't rule out</div>
+      <div class="stat-label">A drop bigger than this is unlikely</div>
       <div class="stat-sub" id="null-tost-sub"></div>
     </div>
     <div class="stat-box">
@@ -373,6 +370,17 @@
   <p id="null-mde-text">[loading]</p>
   <p id="null-tost-text">[loading]</p>
   <p id="null-bayes-text">[loading]</p>
+</section>
+
+<section class="proj" id="keeper">
+  <span class="hypothesis-pill">The open question</span>
+  <h2>And when the keeper made the foul?</h2>
+  <p id="keeper-text">[loading]</p>
+  <div class="chart-wrap">
+    <canvas id="chart-keeper" height="320"></canvas>
+    <div class="chart-caption" id="caption-keeper">[loading]</div>
+  </div>
+  <p id="keeper-why">[loading]</p>
 </section>
 
 <section class="proj">
@@ -425,9 +433,8 @@
   <span class="hypothesis-pill">2×2 Context</span>
   <h2>Where the treatment sits</h2>
   <p>
-    The four cells below cover every linked penalty. The accent-bordered cell is the treatment:
-    the GK conceded the foul <em>and</em> the player taking the penalty is the same player who was fouled. The other three
-    cells together make up the control group.
+    The four cells below cover every linked penalty. The two accent-bordered cells are the treatment: the player
+    taking the penalty is the player who was fouled. The other two make up the control group.
   </p>
   <div class="matrix-wrap">
     <div class="matrix-2x2" id="matrix-grid"></div>
@@ -486,8 +493,10 @@
   const c = primary.control;
   const tst = primary.test;
   const md = data.metadata;
+  const kp = data.keeper, kt = kp.treatment, kts = kp.test;
   const pooled = primary.pooled;
   const rb = data.robustness;
+  const same = rb.same_taker;
   const adj = rb.adjusted, tost = rb.tost, bay = rb.bayes, est = rb.established, rep = rb.repeatability;
   const term = (name) => adj.terms.find(x => x.term === name);
 
@@ -504,30 +513,21 @@
   document.getElementById('stat-control-sub').textContent = `${fmt(c.conversions)} / ${fmt(c.attempts)}`;
 
   // ─── Finding + conclusion ───
-  const absDiff = Math.abs(tst.rate_diff_pp ?? 0);
-  const dir = (tst.rate_diff_pp ?? 0) < 0 ? 'lower' : 'higher';
-  const sigText = tst.significant_at_05
-    ? `<strong style="color:var(--accent)">Reject H₀ (α=0.05):</strong> the fouled player should hand the ball to a specialist.`
-    : `<strong>Fail to reject H₀:</strong> the data can't yet say "hand it to someone else" with confidence.`;
   document.getElementById('finding-text').innerHTML =
-    `Conversion is <strong>${absDiff.toFixed(2)} pp ${dir}</strong> when the fouled player takes it himself ` +
-    `(${pct(t.rate)} vs ${pct(c.rate)} for everyone else). That's the predicted direction, ` +
-    `but with only ${fmt(t.attempts)} such penalties the gap isn't statistically detectable: the true difference ` +
-    `could be anywhere from ${sgn1(tst.diff_ci_lo)} to ${sgn1(tst.diff_ci_hi)} pp ` +
-    `(95% CI; z = ${tst.z_stat.toFixed(2)}, p = ${tst.p_value.toFixed(2)}, one-tailed).`;
+    `When the fouled player takes the penalty himself, <strong>${pct(t.rate)}</strong> go in. For everyone else it's ` +
+    `<strong>${pct(c.rate)}</strong>. Across ${fmt(t.attempts)} such kicks the gap is ${sgn2(tst.rate_diff_pp)} pp, and ` +
+    `the plausible range is narrow: ${sgn1(tst.diff_ci_lo)} to ${sgn1(tst.diff_ci_hi)} pp (95% CI). The foul alone is no ` +
+    `reason to take the ball off him.`;
 
   document.getElementById('conclusion-text').innerHTML =
-    `On the data so far, the bench answer is "can't yet tell." Across ${fmt(md.n_linked)} linked penalties ` +
-    `in the top 5 leagues, conversion when the fouled player takes the kick himself is ${pct(t.rate)} ` +
-    `(95% CI [${t.ci_lo}%, ${t.ci_hi}%]) against ${pct(c.rate)} (95% CI [${c.ci_lo}%, ${c.ci_hi}%]) for every ` +
-    `other penalty: a ${absDiff.toFixed(2)} pp gap ${dir} in the predicted direction, but well inside what ` +
-    `chance can produce at a treatment cell of ${fmt(t.attempts)}. ${sigText} ` +
-    `Every check lands in the same place: accounting for who takes the kick, home/away, league and season moves ` +
-    `the gap to ${sgn2(adj.gap_pp)} pp, and no alternative control group or sample makes it detectable. ` +
-    `The binding constraint is sample size: with ${fmt(t.attempts)} treatment penalties this design only reliably ` +
-    `detects a drop of about ${tst.mde_pp.toFixed(1)} pp or more (80% power), and the data can't rule out a drop of up to ` +
-    `${tost.smallest_margin_pp.toFixed(1)} pp. For now there's no statistical warrant either to insist the fouled ` +
-    `player take it, or to take it off him.`;
+    `The old wisdom doesn't show up in the data. Across ${fmt(md.n_linked)} linked penalties in the top 5 leagues, the ` +
+    `fouled player scores ${pct(t.rate)} of the kicks he takes himself (95% CI [${t.ci_lo}%, ${t.ci_hi}%]) against ` +
+    `${pct(c.rate)} (95% CI [${c.ci_lo}%, ${c.ci_hi}%]) for every other penalty. Accounting for who takes the kick, ` +
+    `home/away, league and season leaves the gap at ${sgn2(adj.gap_pp)} pp, and no alternative control group or sample ` +
+    `makes it detectable. A drop bigger than about ${tost.smallest_margin_pp.toFixed(1)} pp is unlikely. A smaller one ` +
+    `could still hide in there, and the case where the keeper made the foul stays open: ${fmt(kt.attempts)} kicks are too ` +
+    `few to call. So if he wants the ball and you'd trust him with it on any other day, the foul alone is ` +
+    `<strong style="color:var(--accent)">no reason to take it off him</strong>.`;
 
   // ─── Sample + linkage text ───
   const seasons = md.seasons;
@@ -541,14 +541,13 @@
     `${fmt(md.unlinked.multi.attempts)} attempts from matches where one team took two or more are left out, ` +
     `plus ${fmt(md.n_unlinked - md.unlinked.multi.attempts)} with an incomplete record.`;
   document.getElementById('caption-primary').textContent =
-    `Dots: conversion rate. Lines: 95% Wilson intervals. The treatment group is small (${fmt(t.attempts)} ` +
-    `penalties), so its interval is wide.`;
+    `Dots: conversion rate. Lines: 95% Wilson intervals. The fouled-taker group is the smaller one (${fmt(t.attempts)} ` +
+    `penalties), so its interval is wider.`;
   document.getElementById('per-league-intro').textContent =
-    `With only ${fmt(t.attempts)} treatment penalties across all five leagues, splitting further into per-league ` +
-    `treatment cells of ${md.treatment_n_by_league_min}–${md.treatment_n_by_league_max} leaves each test severely ` +
-    `underpowered. The pooled test above is the headline number; the table below is for transparency and exploratory ` +
-    `reading only: five separate tests, so a single "significant" league is not good evidence on its own. After a ` +
-    `Holm correction for running five tests, none clears α = 0.05 (smallest adjusted p = ${rb.holm_min_p.toFixed(3)}).`;
+    `Splitting ${fmt(t.attempts)} treatment penalties by league leaves cells of ${md.treatment_n_by_league_min}–` +
+    `${md.treatment_n_by_league_max}, too few to rank the leagues. The rates look far apart, but the table is exploratory: ` +
+    `five separate tests, so one league standing out would not be good evidence on its own. After a Holm correction for ` +
+    `running five tests, none clears α = 0.05 (smallest adjusted p = ${rb.holm_min_p.toFixed(3)}).`;
 
   // ─── Season range ───
   const sLo = md.season_rate_min, sHi = md.season_rate_max;
@@ -559,12 +558,14 @@
 
   // ─── Robustness: forest plot + table ───
   document.getElementById('rb-intro').textContent =
-    `One test on ${fmt(t.attempts)} penalties invites the obvious questions: is the control group the right one, is it ` +
+    `One comparison invites the obvious questions: is the control group the right one, is it ` +
     `the foul or just who takes the kick, and does one odd season drive it? Each check re-runs the comparison a ` +
     `different way. The bar is the 95% interval for the gap, the dot the estimate, and the shaded band the ` +
     `±${tost.margin_pp} pp zone we'd call "no practical difference".`;
   const forest = [...rb.controls, ...rb.samples].map(r => ({ label: r.short, d: r.diff_pp, lo: r.ci_lo, hi: r.ci_hi }));
-  forest.splice(rb.controls.length, 0, { label: adj.short, d: adj.gap_pp, lo: adj.gap_lo, hi: adj.gap_hi });
+  forest.splice(rb.controls.length, 0,
+    { label: adj.short, d: adj.gap_pp, lo: adj.gap_lo, hi: adj.gap_hi },
+    { label: same.short, d: same.gap_pp, lo: same.gap_lo, hi: same.gap_hi });
   const T = C.tokens;
   const narrow = window.matchMedia('(max-width: 600px)').matches;
   const wrap = (s, w) => s.split(' ').reduce((lines, word) => {
@@ -629,9 +630,8 @@
     }],
   });
   document.getElementById('caption-forest').textContent =
-    `Bars: 95% intervals (Newcombe; the adjusted row: cluster bootstrap over takers). Dots: estimates. Shaded: ` +
-    `±${tost.margin_pp} pp. The top rows compare the same ${fmt(t.attempts)} treatment penalties with different control ` +
-    `groups; the bottom three restrict both groups to a sub-sample.`;
+    `Bars: 95% intervals (Newcombe; the adjusted and same-player rows: bootstrap over takers). Dots: estimates. ` +
+    `Shaded: ±${tost.margin_pp} pp. Every interval includes zero.`;
   document.getElementById('rb-adjusted-text').innerHTML =
     `<strong>Accounting for who takes it.</strong> A logistic regression predicts each kick from the treatment flag plus ` +
     `what was known about the taker before he stepped up (whether he was the team's established taker, his earlier ` +
@@ -639,7 +639,11 @@
     `taken) and home/away, league and season. The gap barely moves: ${sgn2(adj.gap_pp)} pp (95% CI ` +
     `${sgn1(adj.gap_lo)} to ${sgn1(adj.gap_hi)}; odds ratio ${term('treat').odds_ratio.toFixed(2)}, ` +
     `p = ${term('treat').p_two.toFixed(2)} two-tailed). The interval comes from re-fitting the model on ` +
-    `${fmt(adj.boot_resamples)} resamples of the ${fmt(adj.n_takers)} takers, so a taker with many kicks can't dominate it.`;
+    `${fmt(adj.boot_resamples)} resamples of the ${fmt(adj.n_takers)} takers, so a taker with many kicks can't dominate it.` +
+    `<br><br><strong>Each player against himself.</strong> ${fmt(same.n_takers)} players took both kinds of penalty: ones they had won ` +
+    `(${fmt(same.n_self)} kicks) and ones a team-mate had won (${fmt(same.n_other)}). They scored ` +
+    `${Math.abs(same.gap_pp).toFixed(1)} pp less often on the ones they had won, but the interval is wide (${sgn1(same.gap_lo)} to ` +
+    `${sgn1(same.gap_hi)}) and includes zero.`;
   const rbody = document.querySelector('#robustness-table tbody');
   [...rb.controls, ...rb.samples].forEach(r => {
     const row = document.createElement('tr');
@@ -662,29 +666,41 @@
   document.getElementById('null-bayes-sub').textContent =
     `${bay.p_drop_beyond_margin_pct.toFixed(1)}% that the drop is bigger than ${tost.margin_pp} pp`;
   document.getElementById('null-mde-text').innerHTML =
-    `<strong>Power.</strong> With ${fmt(t.attempts)} treatment penalties, a real drop smaller than ` +
-    `${tst.mde_pp.toFixed(1)} pp would usually slip through unnoticed. The observed gap, ${sgn2(tst.rate_diff_pp)} pp, ` +
-    `sits well inside that blind spot.`;
+    `<strong>Power.</strong> With ${fmt(t.attempts)} treatment penalties, the test would usually catch a real drop of ` +
+    `${tst.mde_pp.toFixed(1)} pp or more. The observed gap is ${sgn2(tst.rate_diff_pp)} pp: ${fmt(tst.goals_short)} more ` +
+    `goals and the fouled players would have matched everyone else.`;
   document.getElementById('null-tost-text').innerHTML =
     `<strong>Equivalence test.</strong> We take ±${tost.margin_pp} pp as "no practical difference": about one extra miss ` +
-    `in every twenty penalties. The bench decision sets that line. It's bigger than the edge a team's established taker ` +
-    `has over everyone else (${sgn2(est.vs_other.diff_pp)} pp, below), so a drop that size would be reason enough to ` +
-    `switch takers. We chose it after running the analysis, not before. To claim the fouled taker is <em>as good</em> ` +
-    `as anyone else, the whole 90% interval would have to sit inside that band. It doesn't (${sgn1(tost.ci90_lo)} to ` +
-    `${sgn1(tost.ci90_hi)} pp; equivalence p = ${tost.p_tost.toFixed(2)}), and a looser ±${rb.tost_secondary.margin_pp} pp ` +
-    `margin fails too (p = ${rb.tost_secondary.p_tost.toFixed(2)}). So "no difference" isn't established either. What ` +
-    `the data do rule out is a drop bigger than about ${tost.smallest_margin_pp.toFixed(1)} pp.`;
+    `in every twenty penalties. We chose it after running the analysis, not before, so read this as a yardstick rather ` +
+    `than a pre-registered test. The whole 90% interval sits inside that band (${sgn1(tost.ci90_lo)} to ` +
+    `${sgn1(tost.ci90_hi)} pp; equivalence p = ${tost.p_tost.toFixed(3)}). In plain words: a drop bigger than about ` +
+    `${tost.smallest_margin_pp.toFixed(1)} pp is unlikely, but a smaller one isn't ruled out.`;
   document.getElementById('null-bayes-text').innerHTML =
     `<strong>Bayesian view.</strong> Start from "any conversion rate is equally likely" for both groups and update on the ` +
     `kicks. Given the data, there's a ${bay.p_lower_pct.toFixed(1)}% chance the fouled taker converts less than ` +
-    `everyone else and a ${bay.p_drop_beyond_margin_pct.toFixed(1)}% chance the drop is bigger than ${tost.margin_pp} pp; ` +
-    `the 95% credible interval runs from ${sgn1(bay.cri_lo)} to ${sgn1(bay.cri_hi)} pp. Leaning one way, not settled.`;
+    `everyone else, not far from a coin flip, and only a ${bay.p_drop_beyond_margin_pct.toFixed(1)}% chance the drop is ` +
+    `bigger than ${tost.margin_pp} pp. The 95% credible interval runs from ${sgn1(bay.cri_lo)} to ${sgn1(bay.cri_hi)} pp.`;
+
+  // ─── Keeper fouls ───
+  document.getElementById('keeper-text').innerHTML =
+    `The sharpest version of the theory has two halves: a rattled taker, and a goalkeeper who gave the penalty away and ` +
+    `wants to put it right. That happened ${fmt(kt.attempts)} times in the data. ${fmt(kt.conversions)} went in: ` +
+    `<strong>${pct(kt.rate)}</strong>, against ${pct(c.rate)} for every penalty not taken by the fouled player.`;
+  document.getElementById('caption-keeper').textContent =
+    `Dots: conversion rate. Lines: 95% Wilson intervals. Same foul, other taker: the keeper gave the penalty away and ` +
+    `someone other than the fouled player took it.`;
+  document.getElementById('keeper-why').innerHTML =
+    `The gap leans the way the theory says (${sgn2(kts.rate_diff_pp)} pp), but it could be anywhere from ` +
+    `${sgn1(kts.diff_ci_lo)} to ${sgn1(kts.diff_ci_hi)} pp (p = ${kts.p_value.toFixed(2)}, one-tailed). With so few kicks ` +
+    `only a drop of about ${kts.mde_pp.toFixed(1)} pp would reliably show. Against keeper fouls that someone else ` +
+    `took, the gap is ${sgn2(kp.same_foul.diff_pp)} pp (${sgn1(kp.same_foul.ci_lo)} to ${sgn1(kp.same_foul.ci_hi)}). ` +
+    `This one needs more seasons, not more tests.`;
 
   // ─── The taker ───
   const v = est.vs_other, sd = est.season_definition;
   document.getElementById('taker-text').innerHTML =
-    `The theory blames the foul. A sceptic would blame the taker: maybe fouled players who take their own penalty are ` +
-    `rarely the team's specialist. Most aren't, but that's true of most penalties. ` +
+    `Could the comparison hide a difference in who steps up? Maybe fouled players only keep the ball when they're the ` +
+    `team's specialist. They don't: the two groups look alike. ` +
     `${est.share_treatment_pct.toFixed(1)}% of the treatment kicks were taken by the team's <strong>established ` +
     `taker</strong> (the player who had taken the most penalties for that team before the match), against ` +
     `${est.share_control_pct.toFixed(1)}% of all other penalties. And being the established taker is worth less than ` +
@@ -710,19 +726,20 @@
     `the hit rate on half of their kicks (alternate kicks in date order) says nothing useful about the other half: ` +
     `split-half reliability ${rep.spearman_brown.toFixed(2)} (95% CI ${rep.sb_lo.toFixed(2)} to ` +
     `${rep.sb_hi.toFixed(2)}). Over samples this size, penalty conversion behaves more like noise than like a stable ` +
-    `skill, which is also why the taker's record can't explain away the treatment gap.`;
+    `skill.`;
 
   // ─── Limitations ───
   document.getElementById('limitations-list').innerHTML = [
-    `<strong>Small treatment group.</strong> ${fmt(t.attempts)} penalties. A real drop smaller than about ` +
-      `${tst.mde_pp.toFixed(1)} pp would usually go unseen, and the data can't rule out one as large as ` +
-      `${tost.smallest_margin_pp.toFixed(1)} pp.`,
-    `<strong>Taking it is a choice.</strong> The regression accounts for the taker's status, record and experience, ` +
-      `but not for what the bench sees on the day: nerve, a knock, who asked for the ball.`,
+    `<strong>Taking it is a choice.</strong> A player who was really shaken may have handed the ball over. The result ` +
+      `covers players who chose to take it, so it's no reason to push the ball on someone who doesn't want it.`,
+    `<strong>Small effects can hide.</strong> A real drop smaller than about ${tst.mde_pp.toFixed(1)} pp would often go ` +
+      `unseen, and for keeper fouls alone the limit is ${kts.mde_pp.toFixed(1)} pp.`,
+    `<strong>What the bench sees isn't in the model.</strong> The regression accounts for the taker's status, record ` +
+      `and experience, but not for nerve or a knock on the day.`,
     `<strong>"Fouled" is not "hurt".</strong> The data record who won the penalty, not whether he was injured or ` +
       `rattled, so the treatment only approximates the theory's mechanism.`,
-    `<strong>No minute or scoreline.</strong> Conversion may vary with game state; this table has neither, so it ` +
-      `isn't controlled.`,
+    `<strong>No minute, scoreline or goalkeeper quality.</strong> Conversion may vary with all three; this table ` +
+      `doesn't hold them, so they aren't controlled.`,
     `<strong>Unlinked penalties.</strong> ${fmt(md.n_unlinked)} of ${fmt(md.n_penalties_total)} penalties can't be ` +
       `tied to one taker, fouled player and conceder, almost all because a team took two or more in the match.`,
     `<strong>Recording edge cases.</strong> Who "won" or "conceded" a penalty in a goal-mouth scramble depends on ` +
@@ -732,7 +749,7 @@
   // ─── Dot-and-interval charts (no bars on a truncated axis, CLAUDE.md §5) ───
   // rows: [{label, v, lo, hi, color?, sub?}] → a dot at the estimate, a line for its 95% interval.
   function dotInterval(canvasId, rows, opts) {
-    const labels = rows.map(r => (narrow ? wrap(r.short || r.label, r.wrapAt || 12) : r.label.split('\n')));
+    const labels = rows.map(r => (narrow ? wrap((r.short || r.label).replace('\n', ' '), r.wrapAt || opts.wrap || 12) : r.label.split('\n')));
     return new Chart(document.getElementById(canvasId), {
       type: 'bar',
       data: { labels, datasets: [{ data: rows.map(r => [r.lo, r.hi]),
@@ -782,19 +799,35 @@
   });
 
   // ─── Chart: by season ───
-  dotInterval('chart-by-season', data.by_season.map(x => ({ label: x.season.replace('-20', '-'), v: x.rate, lo: x.ci_lo, hi: x.ci_hi })), {
+  dotInterval('chart-by-season', data.by_season.map(x => ({ label: x.season.replace('-20', '-'), short: x.season.slice(0, 4) + ' -' + x.season.slice(-2), v: x.rate, lo: x.ci_lo, hi: x.ci_hi })), {
+    wrap: 5,
     title: 'Conversion rate by season, all leagues pooled',
     tip: (r) => `${pct(r.v)} (95% CI ${r.lo}% to ${r.hi}%)`,
   });
 
   // ─── Chart: primary test ───
   dotInterval('chart-primary', [
-    { label: 'Treatment\n(GK fouled the taker)', v: t.rate, lo: t.ci_lo, hi: t.ci_hi,
+    { label: 'Fouled player\ntook it himself', v: t.rate, lo: t.ci_lo, hi: t.ci_hi,
       color: 'rgba(193,255,114,0.8)', dot: C.tokens.accent },
-    { label: 'Control\n(all other penalties)', v: c.rate, lo: c.ci_lo, hi: c.ci_hi,
+    { label: 'All other\npenalties', v: c.rate, lo: c.ci_lo, hi: c.ci_hi,
       color: 'rgba(114,193,255,0.8)', dot: C.secondary },
   ], {
-    title: 'Treatment vs control conversion rate, 95% Wilson intervals',
+    title: 'Conversion rate, 95% Wilson intervals',
+    tip: (r) => `${pct(r.v)} (95% CI ${r.lo}% to ${r.hi}%)`,
+    labels: (r) => pct(r.v),
+  });
+
+  // ─── Chart: keeper fouls ───
+  const sf = kp.same_foul.control;
+  dotInterval('chart-keeper', [
+    { label: 'Keeper fouled him,\ntook it himself', v: kt.rate, lo: kt.ci_lo, hi: kt.ci_hi,
+      color: 'rgba(193,255,114,0.8)', dot: C.tokens.accent },
+    { label: 'Same foul,\nother taker', v: sf.rate, lo: sf.ci_lo, hi: sf.ci_hi },
+    { label: 'Every other\ntaker', v: c.rate, lo: c.ci_lo, hi: c.ci_hi,
+      color: 'rgba(114,193,255,0.8)', dot: C.secondary },
+  ], {
+    wrap: 9,
+    title: 'Keeper fouls: conversion rate, 95% Wilson intervals',
     tip: (r) => `${pct(r.v)} (95% CI ${r.lo}% to ${r.hi}%)`,
     labels: (r) => pct(r.v),
   });

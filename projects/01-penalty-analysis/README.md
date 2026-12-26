@@ -1,8 +1,8 @@
 # Should the Fouled Player Take the Penalty Himself?
 
 Every penalty in the top 5 leagues from 2017-18 to 2023-24 linked to its own
-taker, fouled player and conceding player. When the goalkeeper fouled the
-taker and the taker took the kick himself, does conversion drop? A one-tailed
+taker, fouled player and conceding player. When the fouled player takes the
+kick himself, does conversion drop? A one-tailed
 two-proportion test with intervals, power and an equivalence test, a logistic
 regression with the taker's status, record and experience, a Bayesian check,
 and two side findings on penalty takers (the established taker's edge and the

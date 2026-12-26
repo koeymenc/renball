@@ -1,6 +1,6 @@
 """
-build.py — Penalty conversion after a goalkeeper foul
-─────────────────────────────────────────────────────
+build.py — Penalty conversion when the fouled player takes the kick himself
+──────────────────────────────────────────────────────────────────────────
 
 Loads FULL_DICT_ROWS from the local READY_DATA folder, combines the
 SPECIALS + SUMMARY DataFrames per competition, links every penalty to its
@@ -12,9 +12,12 @@ took exactly one penalty in the match — the taker (PKatt) and the fouled
 player (PKwon) are then on that team, the conceder (PKcon) on the other.
 
 Primary test (one-tailed):
-    Treatment = linked penalties where the GK conceded the foul AND the
-                fouled player took the penalty himself (the "hurt taker").
+    Treatment = linked penalties the fouled player took himself, whoever
+                conceded the foul.
     Control   = every other linked penalty.
+    Keeper fouls (data.json["keeper"]): the same test on the subset where the
+    goalkeeper conceded the foul, against the same other penalties and
+    against keeper fouls taken by someone else.
     H0: conversion_treatment = conversion_control
     H1: conversion_treatment < conversion_control       (one-tailed)
     Test: statsmodels.proportions_ztest(alternative='smaller')
@@ -32,8 +35,10 @@ Robustness (data.json["robustness"]):
     logistic regression with the taker's status as the team's established
     taker at kick time, his prior record (shrunk) and experience, home/away,
     league and season (SE clustered by taker, cluster-bootstrap CI for the
-    gap in pp); alternative control groups and sensitivity samples; split-
-    half repeatability of takers' conversion rates.
+    gap in pp); alternative control groups and sensitivity samples; the same
+    takers compared with themselves (Mantel-Haenszel weights); penalties
+    recovered from matches with two or more; split-half repeatability of
+    takers' conversion rates.
 
 Takeaways (data.json["takeaways"]) are composed here from computed values.
 
@@ -106,18 +111,20 @@ JOIN_KEYS = [
 PEN_COLS = ["Performance_PK", "Performance_PKatt", "Performance_PKwon", "Performance_PKcon"]
 
 MATRIX_LABELS = {
-    "gk_won":    "GK fouled the player who then took the penalty",  # treatment cell
+    "gk_won":    "GK fouled the player who then took the penalty",
     "gk_other":  "GK conceded, the taker was not the fouled player",
     "ngk_won":   "Outfielder fouled, fouled player took the penalty",
     "ngk_other": "Outfielder conceded, the taker was not the fouled player",
 }
 
-CONTROL_KEYS = ["gk_other", "ngk_won", "ngk_other"]
+TREATMENT_KEYS = ["gk_won", "ngk_won"]        # the fouled player took it himself
+CONTROL_KEYS = ["gk_other", "ngk_other"]
 
 EQUIV_MARGIN_PP = 5.0      # primary TOST margin: one extra miss in twenty (chosen after the analysis)
 EQUIV_MARGIN2_PP = 10.0    # secondary, looser TOST margin
 SHRINK_K = 20              # prior record shrunk toward the mean with 20 pseudo-attempts
 N_BOOT = 1000              # cluster-bootstrap resamples (takers) for the adjusted gap
+N_BOOT_SAME = 5000         # resamples (takers) for the same-player comparison
 N_DRAWS = 400_000          # posterior draws for the Bayesian check
 SEED = 2026
 REPEAT_MIN_ATT = 10        # takers with at least this many attempts enter the split-half check
@@ -277,10 +284,11 @@ def mde_pp(p_control: float, n_t: int, n_c: int, power: float = 0.80, alpha: flo
     return None
 
 
-def primary_from_cells(cells: dict, label: str, code: str | None = None) -> dict:
-    """One-tailed two-prop z-test: treatment (gk_won) vs control (gk_other + ngk_won + ngk_other)."""
-    t_att = cells["gk_won"]["attempts"]
-    t_conv = cells["gk_won"]["conversions"]
+def primary_from_cells(cells: dict, label: str, code: str | None = None,
+                       treatment_keys: list[str] = TREATMENT_KEYS) -> dict:
+    """One-tailed two-prop z-test: treatment cells vs gk_other + ngk_other."""
+    t_att = sum(cells[k]["attempts"] for k in treatment_keys)
+    t_conv = sum(cells[k]["conversions"] for k in treatment_keys)
     c_att = sum(cells[k]["attempts"] for k in CONTROL_KEYS)
     c_conv = sum(cells[k]["conversions"] for k in CONTROL_KEYS)
 
@@ -300,7 +308,7 @@ def primary_from_cells(cells: dict, label: str, code: str | None = None) -> dict
             "z_stat": round(float(z), 4),
             "p_value": round(float(p), 6),
             "significant_at_05": bool(p < 0.05),
-            "rate_diff_pp": round(treatment["rate"] - control["rate"], 4),
+            "rate_diff_pp": round((t_conv / t_att - c_conv / c_att) * 100, 4),
             "diff_ci_lo": round(float(d_lo) * 100, 2),   # Newcombe 95% CI, treatment − control, pp
             "diff_ci_hi": round(float(d_hi) * 100, 2),
             "alternative": "smaller (one-tailed)",
@@ -373,7 +381,7 @@ def enrich(L: pd.DataFrame, A: pd.DataFrame) -> pd.DataFrame:
     out["experience"] = np.log1p(out["prior_att"])
     out["home"] = (out["site"] == "home").astype(int)
     out["established"] = (out["status"] == "established").astype(int)
-    out["treat"] = (out["conceder_gk"] & (out["won_by"] == "taker")).astype(int)
+    out["treat"] = (out["won_by"] == "taker").astype(int)
     return out
 
 
@@ -386,7 +394,7 @@ def compare(t: pd.Series, c: pd.Series, label: str, key: str, short: str, note: 
     lo, hi = confint_proportions_2indep(tb["conversions"], tb["attempts"], cb["conversions"], cb["attempts"],
                                         method="newcomb")
     return {"key": key, "label": label, "short": short, "note": note, "treatment": tb, "control": cb,
-            "diff_pp": round(tb["rate"] - cb["rate"], 2), "ci_lo": round(float(lo) * 100, 2),
+            "diff_pp": round((t.mean() - c.mean()) * 100, 2), "ci_lo": round(float(lo) * 100, 2),
             "ci_hi": round(float(hi) * 100, 2), "p_one": round(float(p), 3)}
 
 
@@ -472,13 +480,56 @@ def adjusted_block(L: pd.DataFrame) -> dict:
         "boot_resamples": N_BOOT,
         "shrink_k": SHRINK_K,
         "terms": [
-            term("treat", "GK fouled the taker (treatment)"),
+            term("treat", "Fouled player took it himself (treatment)"),
             term("established", "Team's established taker at kick time"),
             term("record", "Prior conversion record (shrunk, logit)"),
             term("experience", "Prior penalties taken (log)"),
             term("home", "Home side"),
         ],
     }
+
+
+def same_taker_block(E: pd.DataFrame) -> dict:
+    """Each taker against himself: kicks he had won vs kicks a team-mate had won. Within-taker gaps
+    pooled with Mantel-Haenszel weights; 95% CI from a bootstrap over takers."""
+    D = E[E["won_by"] != "none"]
+    rows, n_self, n_other = [], 0, 0
+    for _, d in D.groupby("taker"):
+        a, b = d.loc[d["treat"] == 1, "scored"], d.loc[d["treat"] == 0, "scored"]
+        if a.empty or b.empty:
+            continue
+        rows.append((a.size * b.size / (a.size + b.size), a.mean() - b.mean()))
+        n_self, n_other = n_self + a.size, n_other + b.size
+    P = np.array(rows)
+
+    def pooled(q: np.ndarray) -> float:
+        return float((q[:, 0] * q[:, 1]).sum() / q[:, 0].sum() * 100)
+
+    rng = np.random.default_rng(SEED)
+    lo, hi = np.percentile([pooled(P[rng.integers(0, len(P), len(P))]) for _ in range(N_BOOT_SAME)], [2.5, 97.5])
+    return {"label": "Same players, compared with themselves", "short": "Same players, both kinds",
+            "n_takers": len(P), "n_self": int(n_self), "n_other": int(n_other), "boot_resamples": N_BOOT_SAME,
+            "gap_pp": round(pooled(P), 2), "gap_lo": round(float(lo), 2), "gap_hi": round(float(hi), 2)}
+
+
+def recovered_multi(combined: dict) -> dict:
+    """Penalties from (match, team) pairs with 2+ attempts where every kick clearly falls on one side:
+    one man won and took them all, or none of the takers won any. The conceder isn't needed here."""
+    out = {"self": [], "other": []}
+    for df in combined.values():
+        d = df[df["match_id"].isin(loose_pen_match_ids(df))].copy()
+        d[PEN_COLS] = d[PEN_COLS].fillna(0).astype(int)
+        for _, g in d.groupby(["match_id", "team_id"]):
+            n = int(g["Performance_PKatt"].sum())
+            if n < 2 or int(g["Performance_PKwon"].sum()) != n:
+                continue
+            tk = g[g["Performance_PKatt"] > 0]
+            won = int(tk["Performance_PKwon"].sum())
+            side = "self" if len(tk) == 1 and won == n else ("other" if won == 0 else None)
+            if side:
+                k = int(tk["Performance_PK"].sum())
+                out[side] += [1] * k + [0] * (n - k)
+    return {k: pd.Series(v, dtype=int) for k, v in out.items()}
 
 
 def repeatability_block(A: pd.DataFrame) -> dict:
@@ -548,8 +599,8 @@ def takeaways_from(payload: dict) -> dict:
     adj, est, rep = rb["adjusted"], rb["established"], rb["repeatability"]
     v = est["vs_other"]
     return {
-        "intro": (f"{t['attempts']} penalties where the goalkeeper fouled the taker can't settle the bench "
-                  f"question either way. What the data can say:"),
+        "intro": (f"{t['attempts']} penalties taken by the fouled player himself, against {c['attempts']:,} others. "
+                  f"What a club can use:"),
         "coaches": [{
             "text": (f"Being the team's established taker adds little: **{fmt_pp(v['diff_pp'])} pp** over other "
                      f"takers ({fmt_pp(v['ci_lo'])} to {fmt_pp(v['ci_hi'])})."),
@@ -558,11 +609,11 @@ def takeaways_from(payload: dict) -> dict:
                       f"higher in {est['leagues_positive']} of 5 leagues"),
         }],
         "managers": [{
-            "text": (f"No case yet for taking the ball off a fouled player: **{fmt_pp(tst['rate_diff_pp'])} pp**, "
+            "text": (f"The foul alone is no reason to take the ball off him: **{fmt_pp(tst['rate_diff_pp'])} pp**, "
                      f"plausibly anywhere from {fmt_pp(tst['diff_ci_lo'])} to {fmt_pp(tst['diff_ci_hi'])}."),
-            "evidence": "exploratory",
-            "basis": (f"n = {t['attempts']} vs {c['attempts']:,} penalties · p = {tst['p_value']:.2f} · "
-                      f"{fmt_pp(adj['gap_pp'], 2)} pp after controls"),
+            "evidence": "moderate",
+            "basis": (f"n = {t['attempts']} vs {c['attempts']:,} penalties · inside ±{rb['tost']['margin_pp']:.0f} pp "
+                      f"(p = {rb['tost']['p_tost']:.3f}) · {fmt_pp(adj['gap_pp'], 2)} pp after controls"),
         }],
         "clubs": [{
             "text": ("Don't pay for a penalty record: how a taker did on **half his kicks** didn't predict the "
@@ -638,7 +689,7 @@ def main() -> None:
         "cells": [
             {"row": "won",   "col": "gk",  "is_treatment": True,  **pooled_cells["gk_won"]},
             {"row": "other", "col": "gk",  "is_treatment": False, **pooled_cells["gk_other"]},
-            {"row": "won",   "col": "ngk", "is_treatment": False, **pooled_cells["ngk_won"]},
+            {"row": "won",   "col": "ngk", "is_treatment": True,  **pooled_cells["ngk_won"]},
             {"row": "other", "col": "ngk", "is_treatment": False, **pooled_cells["ngk_other"]},
         ],
     }
@@ -646,16 +697,25 @@ def main() -> None:
     # ── Primary test (one-tailed) ─────────────────────────
     primary = primary_from_cells(pooled_cells, "Top 5 (pooled)")
     primary["question"] = (
-        "When the goalkeeper fouls the player who then takes the penalty, "
-        "is the conversion rate lower than otherwise?"
+        "When the fouled player takes the penalty himself, is the conversion rate lower than otherwise?"
     )
     primary["h0"] = "Treatment and control have the same conversion rate."
     primary["h1_alt"] = "Treatment conversion rate is LOWER than control (one-tailed)."
-    primary["treatment"]["label"] = "GK fouled the taker (hurt-taker cell)"
-    primary["control"]["label"] = "All other penalties (3 cells pooled)"
+    primary["treatment"]["label"] = "Fouled player took it himself"
+    primary["control"]["label"] = "All other penalties"
     primary["pooled"] = proportion_block(n_linked, int(L["scored"].sum()))
     t_blk, c_blk = primary["treatment"], primary["control"]
     primary["test"]["mde_pp"] = mde_pp(c_blk["conversions"] / c_blk["attempts"], t_blk["attempts"], c_blk["attempts"])
+
+    primary["test"]["goals_short"] = int(round(c_blk["rate"] / 100 * t_blk["attempts"] - t_blk["conversions"]))
+
+    # Keeper fouls only: the narrowest version of the theory
+    keeper = primary_from_cells(pooled_cells, "Keeper fouled the taker", treatment_keys=["gk_won"])
+    kt, kc = keeper["treatment"], keeper["control"]
+    keeper["test"]["mde_pp"] = mde_pp(kc["conversions"] / kc["attempts"], kt["attempts"], kc["attempts"])
+    kb = L[L["conceder_gk"]]
+    keeper["same_foul"] = compare(kb.loc[kb["won_by"] == "taker", "scored"], kb.loc[kb["won_by"] != "taker", "scored"],
+                                  "Same goalkeeper foul, someone else took it", "gk_other", "Same GK foul, other taker")
 
     primary_by_league = []
     for league in leagues:
@@ -668,7 +728,7 @@ def main() -> None:
     A = attempt_rows(combined)
     E = enrich(L, A)
     tr = E["treat"] == 1
-    gk, self_taker = E["conceder_gk"], E["won_by"] == "taker"
+    gk = E["conceder_gk"]
     s = E["scored"]
     t_k, t_n = int(s[tr].sum()), int(tr.sum())
     c_k, c_n = int(s[~tr].sum()), int((~tr).sum())
@@ -680,13 +740,12 @@ def main() -> None:
 
     controls = [
         compare(s[tr], s[~tr], "All other penalties (primary)", "all", "Primary: all other penalties"),
-        compare(s[tr], s[gk & ~self_taker], "Same goalkeeper foul, someone else took it", "gk_other", "Same GK foul, other taker",
-                "isolates who takes it: the foul is the same"),
-        compare(s[tr], s[~gk & self_taker], "Fouled player took it, but an outfielder fouled him", "ngk_won", "Self-taker, outfielder foul",
-                "isolates the goalkeeper: the taker was fouled in both"),
         compare(s[tr], s[~tr & (E["won_by"] != "none")], "Excluding penalties with no fouled player recorded",
                 "no_handballs", "No handballs in control", "drops handballs and unrecorded fouls from the control"),
+        compare(s[tr & ~gk], s[~tr & ~gk], "Outfielder fouls and handballs only", "ngk_only", "Without keeper fouls",
+                "drops every penalty the goalkeeper gave away"),
     ]
+    rec = recovered_multi(combined)
     no_first = E["season"] != E["season"].min()
     samples = [
         compare(s[tr & no_first], s[~tr & no_first], f"Without {E['season'].min()} (lowest-converting season)",
@@ -695,6 +754,8 @@ def main() -> None:
                 "Established takers only, both groups", "established_only", "Established takers only"),
         compare(s[tr & (E["status"] == "other")], s[~tr & (E["status"] == "other")],
                 "Other takers only, both groups", "other_only", "Other takers only"),
+        compare(pd.concat([s[tr], rec["self"]]), pd.concat([s[E["won_by"] == "other"], rec["other"]]),
+                "Adding clear cases from matches with 2+ penalties (no handballs)", "multi", "Adding multi-penalty matches"),
     ]
 
     def gap(a: pd.Series, b: pd.Series) -> dict:
@@ -735,6 +796,8 @@ def main() -> None:
         "adjusted": cached("adjusted", E[["scored", "treat", "established", "record", "experience", "home",
                                           "league", "season", "taker"]],
                            (ADJ_FORMULA, N_BOOT, SEED, SHRINK_K), lambda: adjusted_block(E)),
+        "same_taker": same_taker_block(E),
+        "n_recovered": int(rec["self"].size + rec["other"].size),
         "controls": controls,
         "samples": samples,
         "established": established,
@@ -777,6 +840,7 @@ def main() -> None:
         "by_league": by_league,
         "by_season": by_season,
         "primary": primary,
+        "keeper": keeper,
         "matrix": matrix_block,
         "robustness": robustness,
     }
@@ -792,7 +856,7 @@ def main() -> None:
     c = primary["control"]
     test = primary["test"]
     print("\n-- Primary test (one-tailed: treatment < control) --")
-    print(f"  Treatment (GK fouled the taker):  {t['conversions']}/{t['attempts']} = {t['rate']}%  "
+    print(f"  Treatment (fouled player took it): {t['conversions']}/{t['attempts']} = {t['rate']}%  "
           f"95% CI [{t['ci_lo']}%, {t['ci_hi']}%]")
     print(f"  Control   (all other penalties):  {c['conversions']}/{c['attempts']} = {c['rate']}%  "
           f"95% CI [{c['ci_lo']}%, {c['ci_hi']}%]")
@@ -815,6 +879,10 @@ def main() -> None:
               f"{cell['conversions']}/{cell['attempts']} = {cell['rate']:>5}%   ({cell['label']}){marker}")
 
     print(f"\nDescriptive overall (loose filter): {overall_conv}/{overall_att} = {payload['overall']['rate']}%")
+
+    k = payload["keeper"]
+    print(f"Keeper fouls only: {k['treatment']['conversions']}/{k['treatment']['attempts']} vs {k['control']['rate']}%  "
+          f"{k['test']['rate_diff_pp']:+.2f} pp  MDE = {k['test']['mde_pp']} pp   same players: {robustness['same_taker']}")
 
     rb = robustness
     adj, tost, bay = rb["adjusted"], rb["tost"], rb["bayes"]

@@ -37,6 +37,12 @@ ALLOW = [
 ]
 
 ANCHORS = [
+    # Two minimum detectable effects: keeper fouls alone, and the main test.
+    (r"(?:keeper fouls alone the limit is|kicks the minimum detectable effect is about|~)\s?12\.\d+ pp", "$.keeper.test.mde_pp"),
+    (r"real drop (?:smaller than about|below) ~?\d\.\d+ pp", "$.primary.test.mde_pp"),
+    (r"drop bigger than about \d\.\d+ pp", "$.robustness.tost.smallest_margin_pp"),
+    (r"takes the penalty himself, \d+% go in", "$.primary.treatment.rate"),
+    (r"For everyone else it's also \d+%", "$.primary.control.rate"),
     # The equivalence margins are shown as whole numbers of pp (±5 pp, "bigger than 5 pp").
     # The secondary margin comes first: the first rule whose span holds a number wins.
     (r"(?:looser|and(?: at)?|so does|even|and not within) ±?\s?\d+\s?pp", "$.robustness.tost_secondary.margin_pp"),

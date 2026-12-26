@@ -12,8 +12,8 @@
     "filter": [
       "set-pieces"
     ],
-    "excerpt": "A player gets fouled by the keeper and walks straight to the spot. Should he? Theory says no: he's jarred and wound up while the keeper is locked in. We tested it on 79 such penalties against 3,456 others in Europe's top 5 leagues.",
-    "finding": "When the fouled player takes the penalty himself, 75.95% go in against 78.96% for everyone else: 3 points lower, but with only 79 such kicks the data can't yet say 'hand it to someone else'.",
+    "excerpt": "A player wins a penalty, gets up and walks straight to the spot. Should he? Old football wisdom says take the ball off him. We tested it on 570 such penalties against 2,965 others in Europe's top 5 leagues.",
+    "finding": "When the fouled player takes the penalty himself, 79% go in. For everyone else it's also 79%. The foul alone is no reason to take the ball off him.",
     "has_html": true,
     "has_pdf": true,
     "has_methodology": true

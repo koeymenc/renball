@@ -2,7 +2,7 @@
 build_slides.py — Renball Project 01 slide builder
 ===================================================
 
-Generates a 17-slide 16:9 deck for the penalty conversion project. All
+Generates an 18-slide 16:9 deck for the penalty conversion project. All
 numbers are pulled from ../data/data.json so the deck stays in sync
 with the build.
 
@@ -85,15 +85,14 @@ def slide_tldr(prs, d):
 
     rows = [
         ("THE QUESTION",
-         "When a goalkeeper fouls a player who then takes the penalty himself, "
-         "does conversion drop?"),
+         "When the fouled player takes the penalty himself, does he score less often?"),
         ("THE TEST",
          f"One-tailed two-proportion z-test. Treatment n = {t['attempts']} "
          f"({t['rate']}%). Control n = {c['attempts']:,} ({c['rate']}%)."),
         ("THE RESULT",
-         f"Δ = {sgn(tst['rate_diff_pp'], 2)} pp (95% CI {sgn(tst['diff_ci_lo'])} to {sgn(tst['diff_ci_hi'])}): the "
-         f"predicted direction, but p = {tst['p_value']:.3f}: not detectable. Every check agrees "
-         f"({sgn(d['robustness']['adjusted']['gap_pp'], 2)} pp after controls)."),
+         f"No visible difference: Δ = {sgn(tst['rate_diff_pp'], 2)} pp (95% CI {sgn(tst['diff_ci_lo'])} to "
+         f"{sgn(tst['diff_ci_hi'])}). Every check agrees ({sgn(d['robustness']['adjusted']['gap_pp'], 2)} pp after "
+         "controls). The foul alone is no reason to take the ball off him."),
     ]
     y = R.BODY_TOP
     for label, body in rows:
@@ -108,18 +107,18 @@ def slide_theory(prs, d):
     s = R.add_blank_slide(prs)
     R.add_section_header(s, "THE THEORY", "Why we'd *expect* a drop")
     R.add_text(s, R.BODY_LEFT, R.BODY_TOP, R.BODY_MAX_W, 0.7,
-               "The just-fouled player walks straight to the spot.",
+               "The fouled player walks straight to the spot.",
                font=R.SERIF, size=24, color=R.TEXT, italic=True)
     R.add_text(s, R.BODY_LEFT, R.BODY_TOP + 1.0, 6.0, 3.4,
                "Theory of the taker: physically jarred (body contact, hit the ground, "
                "adrenaline). Emotionally agitated, narrowed focus.",
                font=R.SANS, size=15, color=R.TEXT_SECONDARY)
     R.add_text(s, R.BODY_LEFT + 6.3, R.BODY_TOP + 1.0, 5.7, 3.4,
-               "Theory of the keeper: locked in. The foul that gave the penalty was his fault. "
-               "Nothing left to lose. Maximum motivation.",
+               "Theory of the keeper: if he made the foul himself, he has something to put right. "
+               "Tested separately, because it covers far fewer kicks.",
                font=R.SANS, size=15, color=R.TEXT_SECONDARY)
     R.add_text(s, R.BODY_LEFT, R.CAPTION_TOP, R.BODY_MAX_W, 0.3,
-               "→ If both pull conversion down, the bench should hand the ball to a designated specialist.",
+               "→ If the foul pulls conversion down, the bench should hand the ball to someone else.",
                font=R.SANS, size=13, color=R.ACCENT, italic=True)
 
 
@@ -134,7 +133,7 @@ def slide_data(prs, d):
     stats = [
         (f"{d['overall']['attempts']:,}",            "PENALTIES (LOOSE FILTER)"),
         (f"{d['metadata']['n_linked']:,}",           "LINKED PENALTIES"),
-        (f"{t_n:,}",                                  "TREATMENT-CELL N"),
+        (f"{t_n:,}",                                  "TAKEN BY THE FOULED MAN"),
         (str(len(d["metadata"]["leagues"])),         "LEAGUES"),
     ]
     x = R.BODY_LEFT
@@ -169,16 +168,16 @@ def slide_method(prs, d):
         title="One-tailed two-proportion z-test",
         left={
             "label": "TREATMENT",
-            "title": "GK fouled the taker",
-            "body": "Penalties where the goalkeeper conceded the foul AND the fouled "
-                    "player took the penalty himself.",
+            "title": "Fouled player took it",
+            "body": "Penalties where the player who was fouled took the kick himself, "
+                    "whoever made the foul.",
             "accent": True,
         },
         right={
             "label": "CONTROL",
             "title": "All other penalties",
-            "body": "Every other linked penalty: GK conceded but someone else took it, "
-                    "outfielder conceded (any taker), or no foul recorded (e.g. handball).",
+            "body": "Every other linked penalty: a team-mate took it, or no fouled player "
+                    "was recorded (e.g. handball).",
         },
         eyebrow="METHOD",
         caption="H₀: conversion_treatment = conversion_control   ·   "
@@ -231,7 +230,7 @@ def slide_primary(prs, d):
 
     s = R.add_blank_slide(prs)
     R.add_section_header(s, "PRIMARY TEST · ONE-TAILED",
-                         "Treatment vs *control*")
+                         "The gap is *under half a point*")
 
     body_top = R.BODY_TOP
     card_h = R.CAPTION_TOP - R.CAPTION_GAP - body_top   # 4.75"
@@ -240,7 +239,7 @@ def slide_primary(prs, d):
     chart_w = 7.4
     chart_h = card_h
     fig, ax = R.new_chart(width=chart_w, height=chart_h)
-    dot_interval(ax, ["Treatment\n(GK fouled the taker)", "Control\n(all other penalties)"],
+    dot_interval(ax, ["Fouled player\ntook it himself", "All other\npenalties"],
                  [t["rate"], c["rate"]], [t["ci_lo"], c["ci_lo"]], [t["ci_hi"], c["ci_hi"]],
                  [t["attempts"], c["attempts"]], colors=[R.MPL_ACCENT, R.MPL_SECONDARY], label_fmt="{:.2f}%")
     R.add_chart_picture(s, fig, R.BODY_LEFT, body_top, chart_w, chart_h)
@@ -292,6 +291,8 @@ def slide_robustness(prs, d):
     adj, margin = rb["adjusted"], rb["tost"]["margin_pp"]
     rows = [(r["short"], r["diff_pp"], r["ci_lo"], r["ci_hi"]) for r in rb["controls"]]
     rows.append((adj["short"], adj["gap_pp"], adj["gap_lo"], adj["gap_hi"]))
+    same = rb["same_taker"]
+    rows.append((same["short"], same["gap_pp"], same["gap_lo"], same["gap_hi"]))
     rows += [(r["short"], r["diff_pp"], r["ci_lo"], r["ci_hi"]) for r in rb["samples"]]
     rows = rows[::-1]                                   # primary on top
 
@@ -311,32 +312,29 @@ def slide_robustness(prs, d):
     ax.grid(axis="y", visible=False)
     ax.grid(axis="x", color=R.MPL_BORDER, alpha=0.7, linewidth=0.6)
     lo = min(r[2] for r in rows) - 2
-    hi = max(r[3] for r in rows) + 12
+    hi = max(r[3] for r in rows) + 7
     ax.set_xlim(lo, hi)
     ax.set_xlabel("Gap in conversion, fouled taker minus comparison (pp)", color=R.MPL_TEXT_SEC, fontsize=10)
 
     R.add_chart_slide(prs, "Does it *hold up*?", fig,
-                      caption=f"Bars: 95% intervals (adjusted row: cluster bootstrap over takers). Shaded: ±{margin:.0f} pp "
-                              "= no practical difference. Every check straddles zero.",
+                      caption=f"Bars: 95% intervals (adjusted, same players: bootstrap over takers). Shaded: ±{margin:.0f} pp "
+                              "= no practical difference. Every check includes zero.",
                       eyebrow="ROBUSTNESS")
 
 
 def slide_null(prs, d):
     """Three ways to bound the null."""
     tst = d["primary"]["test"]
-    tost, t2, bay = d["robustness"]["tost"], d["robustness"]["tost_secondary"], d["robustness"]["bayes"]
-    edge = d["robustness"]["established"]["vs_other"]["diff_pp"]
+    tost, bay = d["robustness"]["tost"], d["robustness"]["bayes"]
     s = R.add_blank_slide(prs)
-    R.add_section_header(s, "BOUNDING THE NULL", "Not significant isn't *no effect*")
+    R.add_section_header(s, "BOUNDING THE NULL", "How big could the effect *still be*?")
 
     cards = [
         (f"{tst['mde_pp']:.1f} pp", "SMALLEST DROP WE'D RELIABLY DETECT",
-         f"80% power, one-tailed 5% test. The observed gap ({sgn(tst['rate_diff_pp'], 2)} pp) sits inside this blind spot."),
-        (f"{tost['smallest_margin_pp']:.1f} pp", "BIGGEST DROP THE DATA CAN'T RULE OUT",
-         f"Equivalence within ±{tost['margin_pp']:.0f} pp fails (90% CI {sgn(tost['ci90_lo'])} to "
-         f"{sgn(tost['ci90_hi'])}, p = {tost['p_tost']:.2f}), and so does ±{t2['margin_pp']:.0f} pp "
-         f"(p = {t2['p_tost']:.2f}). ±{tost['margin_pp']:.0f} pp is more than the established taker's "
-         f"{sgn(edge, 2)} pp edge. Margins set after the analysis."),
+         f"80% power, one-tailed 5% test. The observed gap is {sgn(tst['rate_diff_pp'], 2)} pp: {tst['goals_short']} more goals would have closed it."),
+        (f"{tost['smallest_margin_pp']:.1f} pp", "A DROP BIGGER THAN THIS IS UNLIKELY",
+         f"The 90% CI ({sgn(tost['ci90_lo'])} to {sgn(tost['ci90_hi'])}) sits inside ±{tost['margin_pp']:.0f} pp, "
+         f"our line for no practical difference (equivalence p = {tost['p_tost']:.3f}). Margin set after the analysis."),
         (f"{bay['p_lower_pct']:.1f}%", "CHANCE THE FOULED TAKER CONVERTS LESS",
          f"Bayesian, flat priors. {bay['p_drop_beyond_margin_pct']:.1f}% chance the drop exceeds "
          f"{tost['margin_pp']:.0f} pp; 95% credible interval {sgn(bay['cri_lo'])} to {sgn(bay['cri_hi'])} pp."),
@@ -354,8 +352,24 @@ def slide_null(prs, d):
         R.add_text(s, x + 0.25, R.BODY_TOP + 2.0, w - 0.5, h - 2.2, body,
                    font=R.SANS, size=14, color=R.TEXT_SECONDARY)
     R.add_text(s, R.BODY_LEFT, R.CAPTION_TOP, R.BODY_MAX_W, 0.3,
-               "The data lean towards a drop, can't rule out a large one, and can't rule out none.",
+               "A big drop is unlikely. A small one could still hide in there.",
                font=R.MONO, size=10, color=R.TEXT_MUTED)
+
+
+def slide_keeper(prs, d):
+    """Keeper fouls only: the open question."""
+    k = d["keeper"]
+    t, c, sf, tst = k["treatment"], d["primary"]["control"], k["same_foul"]["control"], k["test"]
+    fig, ax = R.new_chart(width=11, height=4.3)
+    dot_interval(ax, ["Keeper fouled him,\ntook it himself", "Same foul,\nother taker", "All penalties not taken\nby the fouled player"],
+                 [t["rate"], sf["rate"], c["rate"]], [t["ci_lo"], sf["ci_lo"], c["ci_lo"]],
+                 [t["ci_hi"], sf["ci_hi"], c["ci_hi"]], [t["attempts"], sf["attempts"], c["attempts"]],
+                 colors=[R.MPL_ACCENT, R.MPL_TEXT_SEC, R.MPL_SECONDARY], label_fmt="{:.2f}%")
+    R.add_chart_slide(prs, "When the *keeper* made the foul", fig,
+                      caption=f"{sgn(tst['rate_diff_pp'], 2)} pp, but anywhere from {sgn(tst['diff_ci_lo'])} to "
+                              f"{sgn(tst['diff_ci_hi'])} pp. Too few kicks to call: only a drop of about "
+                              f"{tst['mde_pp']:.1f} pp would reliably show.",
+                      eyebrow="THE OPEN QUESTION")
 
 
 def slide_taker(prs, d):
@@ -363,7 +377,7 @@ def slide_taker(prs, d):
     v, sd = est["vs_other"], est["season_definition"]
     R.add_two_column_slide(
         prs,
-        title="Is it the foul, or the *taker*?",
+        title="Does *who takes it* matter?",
         left={
             "label": "THE ESTABLISHED TAKER",
             "title": f"{sgn(v['diff_pp'], 2)} pp",
@@ -391,13 +405,13 @@ def slide_takeaways(prs, d):
 
 def slide_limitations(prs, d):
     tst, md = d["primary"]["test"], d["metadata"]
-    t = d["primary"]["treatment"]
     R.add_bullet_slide(
         prs,
         "What this *can't* tell you",
         bullets=[
-            f"Small treatment group: {t['attempts']} penalties: a real drop below ~{tst['mde_pp']:.1f} pp would usually go unseen.",
-            "Taking it is a choice: status, record and experience are controlled; nerve and knocks on the day are not.",
+            "Taking it is a choice: a shaken player may have handed the ball over, so this is no reason to push it on him.",
+            f"Small effects can hide: a real drop below ~{tst['mde_pp']:.1f} pp would often go unseen "
+            f"(~{d['keeper']['test']['mde_pp']:.1f} pp for keeper fouls alone).",
             "\"Fouled\" is not \"hurt\": the data record who won the penalty, not whether he was injured.",
             "No minute, scoreline or goalkeeper in the model: the player-match table has neither.",
             f"{md['n_unlinked']} of {md['n_penalties_total']:,} penalties can't be linked (mostly a team taking 2+ in a match).",
@@ -409,7 +423,7 @@ def slide_limitations(prs, d):
 def slide_matrix(prs, d):
     """Bespoke 2×2 matrix layout."""
     s = R.add_blank_slide(prs)
-    R.add_section_header(s, "2×2 CONTEXT", "Where the *treatment cell* sits")
+    R.add_section_header(s, "2×2 CONTEXT", "The *four* situations")
 
     m = d["matrix"]
     by_rc = {(cc["row"], cc["col"]): cc for cc in m["cells"]}
@@ -460,7 +474,7 @@ def slide_matrix(prs, d):
                              align=PP_ALIGN.CENTER)
 
     R.add_text(s, R.BODY_LEFT, R.CAPTION_TOP, R.BODY_MAX_W, 0.3,
-               "Accent-bordered cell = treatment. The other three pool into control.",
+               "Accent-bordered cells = treatment (the fouled player took it). The other two pool into control.",
                font=R.MONO, size=10, color=R.TEXT_MUTED)
 
 
@@ -539,8 +553,7 @@ def slide_conclusion(prs, d):
     tst = d["primary"]["test"]
     t = d["primary"]["treatment"]
     c = d["primary"]["control"]
-    diff_abs = abs(tst["rate_diff_pp"])
-    direction = "lower" if tst["rate_diff_pp"] < 0 else "higher"
+    kt = d["keeper"]["treatment"]
 
     s = R.add_blank_slide(prs)
     R.add_section_header(s, "CONCLUSION", "What the data *says*")
@@ -548,24 +561,22 @@ def slide_conclusion(prs, d):
     # Big headline with accent emphasis
     tb = R.textbox(s, R.BODY_LEFT, R.BODY_TOP, R.BODY_MAX_W, 1.0)
     p = tb.text_frame.paragraphs[0]
-    R.add_run(p, "The bench answer: ",
+    R.add_run(p, "If he wants it, ",
               font=R.SERIF, size=32, color=R.TEXT)
-    R.add_run(p, "can't yet tell.",
+    R.add_run(p, "the foul is no reason to say no.",
               font=R.SERIF, size=32, color=R.ACCENT, italic=True)
 
     R.add_text(s, R.BODY_LEFT, R.BODY_TOP + 1.2, R.BODY_MAX_W, 2.0,
-               f"Conversion is {diff_abs:.2f} pp {direction} when the fouled player takes the kick himself "
-               f"({t['rate']:.2f}% vs {c['rate']:.2f}% for everyone else). The point estimate moves in the "
-               "predicted direction, but the treatment cell is too small to rule chance out "
-               f"(p = {tst['p_value']:.3f}, one-tailed). Every check lands in the same place "
-               f"({sgn(d['robustness']['adjusted']['gap_pp'], 2)} pp after controls). With {t['attempts']} such "
-               f"penalties the design only reliably detects a drop of about {tst['mde_pp']:.1f} pp, and the data "
-               f"can't rule out one as large as {d['robustness']['tost']['smallest_margin_pp']:.1f} pp.",
+               f"The fouled player scores {t['rate']:.2f}% of the kicks he takes himself, against {c['rate']:.2f}% for "
+               f"everyone else: {sgn(tst['rate_diff_pp'], 2)} pp, with a plausible range of {sgn(tst['diff_ci_lo'])} to "
+               f"{sgn(tst['diff_ci_hi'])}. Every check lands in the same place "
+               f"({sgn(d['robustness']['adjusted']['gap_pp'], 2)} pp after controls). A drop bigger than about "
+               f"{d['robustness']['tost']['smallest_margin_pp']:.1f} pp is unlikely. Fouls by the keeper stay open: "
+               f"{kt['attempts']} kicks are too few to call.",
                font=R.SANS, size=15, color=R.TEXT_SECONDARY)
 
     R.add_text(s, R.BODY_LEFT, R.BODY_TOP + 3.4, R.BODY_MAX_W, 1.2,
-               "→ No statistical warrant to override the fouled player who wants to take it himself. "
-               "Equally, no clean evidence he's at full strength.",
+               "→ These players chose to take it. The result is no reason to push the ball on someone who doesn't want it.",
                font=R.SANS, size=13, color=R.ACCENT, italic=True)
 
 
@@ -601,13 +612,14 @@ def main() -> None:
     slide_primary(prs, d)      # 8
     slide_robustness(prs, d)   # 9
     slide_null(prs, d)         # 10
-    slide_taker(prs, d)        # 11
-    slide_matrix(prs, d)       # 12
-    slide_per_league(prs, d)   # 13
-    slide_takeaways(prs, d)    # 14
-    slide_limitations(prs, d)  # 15
-    slide_conclusion(prs, d)   # 16
-    slide_sources(prs, d)      # 17
+    slide_keeper(prs, d)       # 11
+    slide_taker(prs, d)        # 12
+    slide_matrix(prs, d)       # 13
+    slide_per_league(prs, d)   # 14
+    slide_takeaways(prs, d)    # 15
+    slide_limitations(prs, d)  # 16
+    slide_conclusion(prs, d)   # 17
+    slide_sources(prs, d)      # 18
     R.finalize_deck(prs)
 
     prs.save(OUTPUT_PPTX)

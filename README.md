@@ -6,7 +6,7 @@ Source of [renball.com](https://renball.com): football analytics research by CK.
 
 | # | Project | Question |
 |---|---|---|
-| 01 | [Should the Fouled Player Take the Penalty Himself?](https://renball.com/projects/01-penalty-analysis/analysis.html) | Does a player fouled by the keeper convert his own penalty less often? |
+| 01 | [Should the Fouled Player Take the Penalty Himself?](https://renball.com/projects/01-penalty-analysis/analysis.html) | Does the fouled player convert his own penalty less often? |
 | 02 | [Not All Goals Are Equal](https://renball.com/projects/02-points-by-gamestate/analysis.html) | What is a goal worth, given the score it changes and the minute it comes? |
 | 03 | [The True Contributors](https://renball.com/projects/03-true-contributors/analysis.html) | Who adds the most expected points per 90, and how sure can a ranking be? |
 

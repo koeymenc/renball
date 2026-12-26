@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Methodology · Should the Fouled Player Take the Penalty Himself?: Conversion After a Goalkeeper Foul on the Taker · Renball</title>
+<title>Methodology · Should the Fouled Player Take the Penalty Himself? · Renball</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -213,17 +213,17 @@ table td:first-child { color: #e8efe8; }
 <body>
 <a class="back-link" href="analysis.html">&larr; Back to the analysis</a>
 <div class="renball-mark"><span>ren</span><span class="ball">ball</span><span class="sep">METHODOLOGY · PROJECT 01</span></div>
-<h1>Should the Fouled Player Take the Penalty Himself?: Conversion After a Goalkeeper Foul on the Taker</h1>
+<h1>Should the Fouled Player Take the Penalty Himself?</h1>
 <p><strong>Author:</strong> CK
 <strong>Site:</strong> <a href="https://renball.com">renball.com</a>
 <strong>Date:</strong> October 2026</p>
 <hr />
 <h2>Abstract</h2>
-<p>When a goalkeeper fouls a player in the box, the fouled player frequently takes the resulting penalty himself. The practical question for the bench is whether he should: the just-fouled player is theoretically jarred and agitated, the goalkeeper across from him locked in. This study isolates that exact decision point across the top 5 European leagues, linking every penalty to its own taker, fouled player and conceder (treatment n = 79 penalties), and compares its conversion rate against every other linked penalty (control n = 3,456) using a one-tailed two-proportion z-test. The point estimate moves in the predicted direction (75.95% vs 78.96%, a 3.01 percentage-point drop) but the difference is not statistically detectable at α = 0.05 (z = −0.65, p = 0.258 one-tailed); the 95% interval for the difference runs from −13.6 to +5.2 pp. The result survives every check: three alternative control groups, two sensitivity samples and a logistic regression that accounts for the taker's status, record and experience, home/away, league and season (−3.25 pp, 95% CI −12.60 to +5.63). The design only reliably detects a drop of about 12.6 pp, an equivalence test cannot establish "no difference" within ±5 pp or within a looser ±10 pp, and a Bayesian version puts a 76.8% probability on the fouled taker converting less. Two side findings: defined from kicks before the match, a team's established taker converts only 1.74 pp more than other takers, and takers' conversion rates show no split-half repeatability (−0.08).</p>
+<p>An old football saying holds that the fouled player should not take the penalty himself: he has just been hit, he is agitated, and a team-mate should step up. This study tests it across the top 5 European leagues, linking every penalty to its own taker, fouled player and conceder, and compares the penalties the fouled player took himself (n = 570) with every other linked penalty (n = 2,965) using a one-tailed two-proportion z-test. The fouled player converts 78.60% and everyone else 78.95%, a gap of −0.36 pp (95% CI −4.19 to +3.15; p = 0.424 one-tailed). The 90% interval lies inside ±5 pp, so a large drop is unlikely (equivalence p = 0.007, with a margin chosen after the analysis). The result holds against alternative control groups, in four sensitivity samples, in a logistic regression that accounts for the taker's status, record and experience, home/away, league and season (−0.26 pp, 95% CI −3.63 to +3.25), and when players are compared with themselves (−1.95 pp, −6.63 to +2.77). One case stays open: when the goalkeeper made the foul, the fouled taker converts 75.95% of 79 kicks, too few to separate from the rest. Two side findings: defined from kicks before the match, a team's established taker converts only 1.74 pp more than other takers, and takers' conversion rates show no split-half repeatability (−0.08).</p>
 <hr />
 <h2>1. Research Question</h2>
 <blockquote>
-<p>When a goalkeeper fouls a player to give away a penalty, should that fouled player take the penalty himself, or should the team hand the ball to a designated specialist? Equivalently: does conversion drop when the fouled player takes the kick, relative to all other penalties?</p>
+<p>When a player wins a penalty, should he take it himself, or should a team-mate step up? Equivalently: does conversion drop when the fouled player takes the kick, relative to all other penalties?</p>
 </blockquote>
 <h3>Hypotheses</h3>
 <ul>
@@ -231,9 +231,9 @@ table td:first-child { color: #e8efe8; }
 <li><strong>H₁:</strong> conversion_treatment &lt; conversion_control &nbsp;&nbsp; <em>(one-tailed)</em></li>
 </ul>
 <h3>Earlier work</h3>
-<p>Kuß, Kluttig and Stoll tested the German saying that the fouled player should not take the penalty himself on 835 Bundesliga penalties (August 1993 to February 2005). The fouled player scored 72.6% of his kicks and other takers 74.6%; neither the raw nor the adjusted comparison found a link. They counted a foul by any opponent. This study covers five leagues and isolates fouls by the goalkeeper.</p>
+<p>Kuß, Kluttig and Stoll tested the German saying that the fouled player should not take the penalty himself on 835 Bundesliga penalties (August 1993 to February 2005). The fouled player scored 72.6% of his kicks and other takers 74.6%; neither the raw nor the adjusted comparison found a link. This study asks the same question of five leagues in recent seasons, and looks separately at fouls by the goalkeeper.</p>
 <h3>Why one-tailed</h3>
-<p>The theory underpinning the test is directional. The taker has just been fouled (typically a body collision that left them on the ground) and is presumed physically jarred and emotionally agitated. The goalkeeper, having committed the foul that elevated their save into a high-leverage situation, is presumed maximally focused. Both mechanisms point the same way: conversion <em>down</em>. A two-tailed test would split α between an upward effect (which the theory does not predict) and the downward effect (which it does), reducing power against the prediction of interest. A one-tailed test directs the entire α=0.05 region to the predicted side. The two-tailed p-value is reported alongside (§4.1).</p>
+<p>The theory underpinning the test is directional. The taker has just been fouled (typically a body collision that left them on the ground) and is presumed physically jarred and emotionally agitated, which points one way: conversion <em>down</em>. When the goalkeeper himself made the foul, he is also presumed to have something to put right, which points the same way; that case is tested separately (§3.6). A two-tailed test would split α between an upward effect (which the theory does not predict) and the downward effect (which it does), reducing power against the prediction of interest. A one-tailed test directs the entire α=0.05 region to the predicted side. The two-tailed p-value is reported alongside (§4.1).</p>
 <hr />
 <h2>2. Data</h2>
 <p><strong>Sources:</strong></p>
@@ -243,7 +243,7 @@ table td:first-child { color: #e8efe8; }
 <p><strong>Competitions:</strong> Premier League (PL), La Liga (LALIGA), Serie A (SERIEA), Bundesliga (BUNDESLIGA), Ligue 1 (LIGUE1).</p>
 <p><strong>Seasons:</strong> 2017-2018 through 2023-2024.</p>
 <p><strong>Unit of analysis:</strong> one penalty.</p>
-<p><strong>Sample size (used for the test):</strong> 3,535 linked penalties in 3,249 matches: 86.0% of the 4,110 penalties in the 3,492 matches with any penalty event. 79 are in treatment, 3,456 in control. Shoot-outs are not included.</p>
+<p><strong>Sample size (used for the test):</strong> 3,535 linked penalties in 3,249 matches: 86.0% of the 4,110 penalties in the 3,492 matches with any penalty event. 570 are in treatment, 2,965 in control. Shoot-outs are not included.</p>
 <p><strong>Variables used:</strong></p>
 <ul>
 <li><code>Performance_PKatt</code>: penalty attempted by this player in this match</li>
@@ -270,14 +270,10 @@ table td:first-child { color: #e8efe8; }
 </ul>
 </li>
 <li>
-<p><strong>Treatment construction.</strong> A linked penalty is in the <em>treatment</em> group if <strong>both</strong> hold for that penalty:</p>
-<ul>
-<li>its conceder has <code>Pos = GK</code> (the goalkeeper conceded the foul); and</li>
-<li>its taker is also the player credited with <code>PKwon = 1</code> (the fouled player took it himself).</li>
-</ul>
+<p><strong>Treatment construction.</strong> A linked penalty is in the <em>treatment</em> group if its taker is also the player credited with <code>PKwon = 1</code>: the fouled player took it himself, whoever conceded the foul.</p>
 </li>
 <li>
-<p><strong>Control construction.</strong> Every other linked penalty: the GK conceded but someone else took it, an outfielder conceded (any taker), or no <code>PKwon</code> was recorded on the attacking team (handballs and unrecorded fouls). This pools three of the four cells in the GK × taker 2×2 matrix (§4.7).</p>
+<p><strong>Control construction.</strong> Every other linked penalty: a team-mate of the fouled player took it, or no <code>PKwon</code> was recorded on the attacking team (handballs and unrecorded fouls). In the GK × taker 2×2 matrix (§4.7) the treatment is the top row and the control the bottom row.</p>
 </li>
 <li>
 <p><strong>The taker before the kick.</strong> For every attempt in the data (linked or not), sorted by date: the taker's earlier attempts and conversions (any club), and the team's <em>established taker</em>, the player who had taken the most penalties for that team before this match. 1,085 linked penalties were taken by the established taker and 1,908 by someone else; in 404 the team's history was tied and in 138 the team had no earlier penalty in the data.</p>
@@ -292,11 +288,11 @@ Z \;=\; \frac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}(1-\hat{p})\left(\tfrac{1}{n_1
 $$</p>
 <p>P-value: P(Z ≤ z_obs). Reject H₀ if p &lt; 0.05. Implementation: <code>statsmodels.stats.proportion.proportions_ztest([k_t, k_c], [n_t, n_c], alternative='smaller')</code>.</p>
 <h3>3.2 Intervals and power</h3>
-<p>95% Wilson intervals on each proportion (<code>proportion_confint(..., method='wilson')</code>), chosen over the normal approximation because the treatment cell is small and Wilson is well-behaved at moderate n. The difference treatment − control gets a 95% Newcombe (hybrid Wilson) interval (<code>confint_proportions_2indep(..., method='newcomb')</code>).</p>
+<p>95% Wilson intervals on each proportion (<code>proportion_confint(..., method='wilson')</code>), chosen over the normal approximation because some of the cells reported here are small and Wilson is well-behaved at moderate n. The difference treatment − control gets a 95% Newcombe (hybrid Wilson) interval (<code>confint_proportions_2indep(..., method='newcomb')</code>).</p>
 <p><strong>Minimum detectable effect.</strong> The smallest drop below the control rate that the one-tailed test at α = 0.05 detects with 80% power, given the observed cell sizes (Cohen's <em>h</em> via <code>proportion_effectsize</code>, <code>NormalIndPower</code>).</p>
 <h3>3.3 Equivalence test (TOST)</h3>
 <p>"Not significant" does not mean "no difference". To test for <em>no practical difference</em>, two one-sided z-tests (unpooled standard error) check whether the gap lies inside a margin. Equivalence holds when both one-sided tests reject at α = 0.05, i.e. when the 90% interval for the gap (Newcombe, α = 0.10) lies entirely inside the margin. The smallest margin for which equivalence would hold is the larger absolute bound of that 90% interval.</p>
-<p><strong>The margins.</strong> The primary margin is ±5 pp, about one extra miss in every twenty penalties, with a looser ±10 pp as the secondary margin. The ±5 pp margin is set by the decision the study informs: it is larger than the edge a team's established taker has over other takers when the role is defined from kicks before the match (+1.74 pp, §4.5), so a drop that big would be reason to switch takers. Both margins were chosen after the analysis, not before; they were not pre-registered.</p>
+<p><strong>The margins.</strong> The primary margin is ±5 pp, about one extra miss in every twenty penalties, with a looser ±10 pp as the secondary margin. The ±5 pp margin is a judgement about the decision the study informs: a drop that big would be reason to switch takers. Both margins were chosen after the analysis, not before; they were not pre-registered, which is one reason the managers' takeaway is labelled Moderate rather than Strong (§5).</p>
 <h3>3.4 Bayesian check</h3>
 <p>Each conversion rate gets a flat Beta(1, 1) prior; the posteriors are Beta(1 + k, 1 + n − k). The posterior of the gap is simulated with 400,000 draws (fixed seed) and summarised as the probability that the treatment rate is lower, the probability that the drop exceeds each margin (±5 pp and the looser ±10 pp), and a 95% credible interval (equal-tailed).</p>
 <h3>3.5 Adjusted model</h3>
@@ -310,23 +306,25 @@ $$</p>
 <li><code>home</code>, league and season fixed effects.</li>
 </ul>
 <p>Standard errors are clustered by taker (822 takers). The gap is reported in percentage points as the average marginal effect of <code>treat</code> (predicted conversion with the flag set to 1 minus with it set to 0, averaged over all 3,535 penalties), with a 95% interval from 1,000 cluster-bootstrap resamples of takers.</p>
-<h3>3.6 Alternative controls and sensitivity samples</h3>
-<p>The pooled control mixes three different situations. Each is also tested on its own, and the sample is cut two ways:</p>
+<h3>3.6 Alternative controls, sensitivity samples and keeper fouls</h3>
+<p>The pooled control mixes different situations, so the comparison is repeated against narrower groups, and the sample is cut four ways:</p>
 <ul>
-<li><strong>Same goalkeeper foul, someone else took it</strong>: isolates <em>who takes it</em>: the foul is the same.</li>
-<li><strong>Fouled player took it, but an outfielder fouled him</strong>: isolates <em>the goalkeeper</em>: the taker was fouled in both groups.</li>
-<li><strong>Excluding penalties with no fouled player recorded</strong>: drops handballs and unrecorded fouls from the control.</li>
+<li><strong>Excluding penalties with no fouled player recorded</strong>: drops handballs and unrecorded fouls from the control, so the fouled player's kicks are compared with kicks a team-mate took for him.</li>
+<li><strong>Outfielder fouls and handballs only</strong>: drops every penalty the goalkeeper gave away, from both groups.</li>
 <li><strong>Without 2017-2018</strong>: the season with the lowest conversion in the descriptive data (§4.8).</li>
 <li><strong>Established takers only / other takers only</strong>: both groups restricted to the same taker status.</li>
+<li><strong>Adding clear cases from matches with 2+ penalties</strong>: when one man won and took all of his team's penalties, or none of the takers had won any, the side is known even though the individual kicks can't be linked. This adds 183 penalties, compared with the no-handball control.</li>
 </ul>
+<p><strong>The same players.</strong> Players who took both kinds of penalty, ones they had won and ones a team-mate had won, are compared with themselves. The within-player gaps are pooled with Mantel-Haenszel weights, with a 95% interval from 5,000 bootstrap resamples of players. This removes any fixed difference in quality between the two groups of takers.</p>
+<p><strong>Keeper fouls.</strong> The narrowest version of the theory needs the goalkeeper to have made the foul. That subset of the treatment is compared with the same control, and with keeper fouls that someone else took.</p>
 <h3>3.7 Per-league tests and multiple comparisons</h3>
-<p>The primary test is repeated within each league. Treatment cells of 10–23 per league leave each test severely underpowered; the five p-values are adjusted with Holm's step-down procedure (<code>statsmodels.stats.multitest.multipletests(method='holm')</code>).</p>
+<p>The primary test is repeated within each league. Treatment cells run from 86 to 128; the five p-values are adjusted with Holm's step-down procedure (<code>statsmodels.stats.multitest.multipletests(method='holm')</code>).</p>
 <h3>3.8 Taker repeatability</h3>
 <p>If penalty conversion were a stable skill, a taker's record would be a confounder worth more than a shrunk rate. For the 126 players with at least 10 kicks in the data, kicks are ordered by date and split into alternate halves; the correlation between the two halves' conversion rates, stepped up with the Spearman-Brown formula, estimates the reliability of a full record. The 95% interval comes from 1,000 bootstrap resamples of takers. Where a player took two penalties in one match and scored one, the order within the match is unknown; the scored kick is assumed first.</p>
 <h3>3.9 Assumptions and how they are met</h3>
 <ul>
 <li><em>Independence within and between groups.</em> Each linked penalty is a distinct (match, team) pair: a team contributes at most one penalty per match, and treatment and control are disjoint by construction. The same taker can appear in many matches; the adjusted model clusters by taker.</li>
-<li><em>Approximate normality of the sampling distribution.</em> The rule of thumb (n·p̂ ≥ 10 and n·(1−p̂) ≥ 10) holds for the treatment cell (60 conversions, 19 misses): the test is well-conditioned, but the small n caps achievable power.</li>
+<li><em>Approximate normality of the sampling distribution.</em> The rule of thumb (n·p̂ ≥ 10 and n·(1−p̂) ≥ 10) holds for the treatment cell (448 conversions, 122 misses) and for the keeper-foul subset (60 conversions, 19 misses).</li>
 <li><em>Same underlying population.</em> All penalties are in-game (non-shootout) top-5-league penalties, from a single consolidated FBref-derived dataset.</li>
 </ul>
 <h3>3.10 Software</h3>
@@ -355,38 +353,38 @@ $$</p>
 </thead>
 <tbody>
 <tr>
-<td>Treatment: GK fouled the taker</td>
-<td style="text-align: right;">79</td>
-<td style="text-align: right;">60</td>
-<td style="text-align: right;">75.95%</td>
-<td>[65.46%, 84.03%]</td>
+<td>Treatment: fouled player took it himself</td>
+<td style="text-align: right;">570</td>
+<td style="text-align: right;">448</td>
+<td style="text-align: right;">78.60%</td>
+<td>[75.04%, 81.77%]</td>
 </tr>
 <tr>
 <td>Control: all other penalties</td>
-<td style="text-align: right;">3,456</td>
-<td style="text-align: right;">2,729</td>
-<td style="text-align: right;">78.96%</td>
-<td>[77.57%, 80.29%]</td>
+<td style="text-align: right;">2,965</td>
+<td style="text-align: right;">2,341</td>
+<td style="text-align: right;">78.95%</td>
+<td>[77.45%, 80.38%]</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>Difference: <strong>−3.01 pp</strong> (treatment − control), 95% CI <strong>[−13.6, +5.2] pp</strong> (Newcombe)</li>
-<li>z = <strong>−0.649</strong></li>
-<li>p = <strong>0.258</strong> (one-tailed); two-tailed p = 0.516</li>
-<li>Minimum detectable effect (80% power): <strong>12.6 pp</strong></li>
+<li>Difference: <strong>−0.36 pp</strong> (treatment − control), 95% CI <strong>[−4.19, +3.15] pp</strong> (Newcombe)</li>
+<li>z = <strong>−0.192</strong></li>
+<li>p = <strong>0.424</strong> (one-tailed); two-tailed p = 0.848</li>
+<li>Minimum detectable effect (80% power): <strong>4.85 pp</strong></li>
 <li><strong>Verdict: fail to reject H₀ at α = 0.05.</strong></li>
 </ul>
-<p>The point estimate moves in the predicted direction, but the interval for the difference runs from a large drop to a modest gain.</p>
+<p>2 more goals in 570 kicks would have closed the gap.</p>
 <h3>4.2 Bounding the null</h3>
 <ul>
-<li><strong>Equivalence, primary margin (±5 pp):</strong> 90% CI for the gap [−11.77, +4.05] pp; TOST p = 0.341. Equivalence is <strong>not</strong> established.</li>
-<li><strong>Equivalence, looser ±10 pp margin:</strong> TOST p = 0.075; not established either. The smallest margin for which equivalence would hold is 11.8 pp. The data rule out a drop larger than that, and little else.</li>
-<li><strong>Bayesian (Beta(1, 1) priors):</strong> probability that the fouled taker converts less = 76.8%; probability that the drop exceeds 5 pp = 37.4%, and that it exceeds the looser ±10 pp = 9.8%; probability that the gap lies within ±5 pp = 59.8%. Posterior median −3.42 pp, 95% credible interval [−13.65, +5.16] pp.</li>
+<li><strong>Equivalence, primary margin (±5 pp):</strong> 90% CI for the gap [−3.55, +2.61] pp; TOST p = 0.007. The interval lies inside the margin.</li>
+<li><strong>Equivalence, looser ±10 pp margin:</strong> also met. The smallest margin for which equivalence would hold is 3.6 pp.</li>
+<li><strong>Bayesian (Beta(1, 1) priors):</strong> probability that the fouled taker converts less = 58.7%; probability that the drop exceeds 5 pp = 0.9%; probability that the gap lies within ±5 pp = 99.0%. Posterior median −0.41 pp, 95% credible interval [−4.19, +3.16] pp.</li>
 </ul>
-<p>Both views agree: the data lean towards a drop, cannot rule out a large one, and cannot rule out none.</p>
+<p>Both views agree: a drop of 5 pp is unlikely, a small one is not ruled out.</p>
 <h3>4.3 Adjusted model</h3>
-<p>Average marginal effect of the treatment: <strong>−3.25 pp, 95% CI [−12.60, +5.63]</strong> (cluster bootstrap, 1,000 resamples; n = 3,535 penalties, 822 takers).</p>
+<p>Average marginal effect of the treatment: <strong>−0.26 pp, 95% CI [−3.63, +3.25]</strong> (cluster bootstrap, 1,000 resamples; n = 3,535 penalties, 822 takers).</p>
 <table>
 <thead>
 <tr>
@@ -398,38 +396,39 @@ $$</p>
 </thead>
 <tbody>
 <tr>
-<td>GK fouled the taker (treatment)</td>
-<td style="text-align: right;">0.83</td>
-<td>[0.50, 1.38]</td>
-<td style="text-align: right;">0.474</td>
+<td>Fouled player took it himself (treatment)</td>
+<td style="text-align: right;">0.98</td>
+<td>[0.80, 1.21]</td>
+<td style="text-align: right;">0.882</td>
 </tr>
 <tr>
 <td>Team's established taker at kick time</td>
 <td style="text-align: right;">1.07</td>
 <td>[0.86, 1.34]</td>
-<td style="text-align: right;">0.535</td>
+<td style="text-align: right;">0.544</td>
 </tr>
 <tr>
 <td>Prior conversion record (shrunk, logit)</td>
 <td style="text-align: right;">0.76</td>
-<td>[0.47, 1.25]</td>
-<td style="text-align: right;">0.279</td>
+<td>[0.46, 1.25]</td>
+<td style="text-align: right;">0.276</td>
 </tr>
 <tr>
 <td>Prior penalties taken (log)</td>
 <td style="text-align: right;">1.10</td>
-<td>[0.99, 1.22]</td>
-<td style="text-align: right;">0.086</td>
+<td>[0.99, 1.23]</td>
+<td style="text-align: right;">0.085</td>
 </tr>
 <tr>
 <td>Home side</td>
 <td style="text-align: right;">1.07</td>
 <td>[0.91, 1.26]</td>
-<td style="text-align: right;">0.418</td>
+<td style="text-align: right;">0.421</td>
 </tr>
 </tbody>
 </table>
-<p>Accounting for the taker and the context moves the gap by a quarter of a point. None of the taker covariates is clearly predictive, consistent with §4.5.</p>
+<p>Accounting for the taker and the context barely moves the gap. None of the taker covariates is clearly predictive, consistent with §4.5.</p>
+<p><strong>The same players.</strong> 220 players took both kinds: 464 kicks they had won themselves and 1,078 a team-mate had won. Within player the gap is <strong>−1.95 pp, 95% CI [−6.63, +2.77]</strong>.</p>
 <h3>4.4 Alternative controls and sensitivity samples</h3>
 <table>
 <thead>
@@ -445,65 +444,66 @@ $$</p>
 <tbody>
 <tr>
 <td>All other penalties (primary)</td>
-<td style="text-align: right;">75.95% (79)</td>
-<td style="text-align: right;">78.96% (3,456)</td>
-<td style="text-align: right;">−3.01</td>
-<td>[−13.58, +5.18]</td>
-<td style="text-align: right;">0.258</td>
-</tr>
-<tr>
-<td>Same goalkeeper foul, someone else took it</td>
-<td style="text-align: right;">75.95% (79)</td>
-<td style="text-align: right;">78.33% (203)</td>
-<td style="text-align: right;">−2.38</td>
-<td>[−14.04, +7.79]</td>
-<td style="text-align: right;">0.334</td>
-</tr>
-<tr>
-<td>Fouled player took it, but an outfielder fouled him</td>
-<td style="text-align: right;">75.95% (79)</td>
-<td style="text-align: right;">79.02% (491)</td>
-<td style="text-align: right;">−3.07</td>
-<td>[−14.09, +5.86]</td>
-<td style="text-align: right;">0.268</td>
+<td style="text-align: right;">78.60% (570)</td>
+<td style="text-align: right;">78.95% (2,965)</td>
+<td style="text-align: right;">−0.36</td>
+<td>[−4.19, +3.15]</td>
+<td style="text-align: right;">0.424</td>
 </tr>
 <tr>
 <td>Excluding penalties with no fouled player recorded</td>
-<td style="text-align: right;">75.95% (79)</td>
-<td style="text-align: right;">79.15% (2,590)</td>
-<td style="text-align: right;">−3.20</td>
-<td>[−13.80, +5.04]</td>
-<td style="text-align: right;">0.245</td>
+<td style="text-align: right;">78.60% (570)</td>
+<td style="text-align: right;">79.18% (2,099)</td>
+<td style="text-align: right;">−0.58</td>
+<td>[−4.52, +3.06]</td>
+<td style="text-align: right;">0.381</td>
 </tr>
 <tr>
-<td>Without 2017-2018</td>
-<td style="text-align: right;">78.26% (69)</td>
-<td style="text-align: right;">79.83% (2,999)</td>
-<td style="text-align: right;">−1.57</td>
-<td>[−12.73, +6.67]</td>
-<td style="text-align: right;">0.374</td>
+<td>Outfielder fouls and handballs only</td>
+<td style="text-align: right;">79.02% (491)</td>
+<td style="text-align: right;">79.00% (2,762)</td>
+<td style="text-align: right;">+0.02</td>
+<td>[−4.07, +3.73]</td>
+<td style="text-align: right;">0.504</td>
+</tr>
+<tr>
+<td>Without 2017-2018 (lowest-converting season)</td>
+<td style="text-align: right;">79.67% (482)</td>
+<td style="text-align: right;">79.81% (2,586)</td>
+<td style="text-align: right;">−0.15</td>
+<td>[−4.25, +3.56]</td>
+<td style="text-align: right;">0.471</td>
 </tr>
 <tr>
 <td>Established takers only, both groups</td>
-<td style="text-align: right;">82.14% (28)</td>
-<td style="text-align: right;">80.42% (1,057)</td>
-<td style="text-align: right;">+1.72</td>
-<td>[−16.15, +12.01]</td>
-<td style="text-align: right;">0.590</td>
+<td style="text-align: right;">78.03% (173)</td>
+<td style="text-align: right;">80.92% (912)</td>
+<td style="text-align: right;">−2.89</td>
+<td>[−10.05, +3.25]</td>
+<td style="text-align: right;">0.190</td>
 </tr>
 <tr>
 <td>Other takers only, both groups</td>
-<td style="text-align: right;">72.73% (44)</td>
-<td style="text-align: right;">78.86% (1,864)</td>
-<td style="text-align: right;">−6.13</td>
-<td>[−20.82, +4.96]</td>
-<td style="text-align: right;">0.163</td>
+<td style="text-align: right;">80.31% (320)</td>
+<td style="text-align: right;">78.40% (1,588)</td>
+<td style="text-align: right;">+1.91</td>
+<td>[−3.18, +6.41]</td>
+<td style="text-align: right;">0.777</td>
+</tr>
+<tr>
+<td>Adding clear cases from matches with 2+ penalties (no handballs)</td>
+<td style="text-align: right;">78.72% (578)</td>
+<td style="text-align: right;">79.33% (2,274)</td>
+<td style="text-align: right;">−0.61</td>
+<td>[−4.48, +2.97]</td>
+<td style="text-align: right;">0.373</td>
 </tr>
 </tbody>
 </table>
-<p>Every control choice gives a gap of −2.4 to −3.2 pp. Dropping 2017-2018 halves the gap; splitting by taker status leaves cells of 28 and 44 that point in opposite directions with very wide intervals.</p>
+<p>Every interval includes zero. Splitting by taker status gives gaps in opposite directions (−2.89 pp for established takers, +1.91 pp for the others), both with wide intervals.</p>
+<p><strong>Keeper fouls.</strong> When the goalkeeper conceded the foul, the fouled taker converted 60 of 79 (75.95%, 95% CI [65.46%, 84.03%]). Against the same control the gap is −3.01 pp (95% CI [−13.59, +5.21], p = 0.259 one-tailed) and against keeper fouls someone else took (78.33% of 203) it is −2.38 pp ([−14.04, +7.79]). With this cell size only a drop of about 12.6 pp would be detected with 80% power, so the question stays open.</p>
 <h3>4.5 The taker</h3>
-<p><strong>Who takes it.</strong> 35.4% of treatment penalties (28 of 79) were taken by the team's established taker, against 30.6% of control penalties: the fouled self-taker is not disproportionately a non-specialist.</p>
+<p><strong>Who takes it.</strong> 30.4% of treatment penalties (173 of 570) were taken by the team's established taker, against 30.8% of control penalties: the two groups of takers look alike.</p>
 <p><strong>The established taker's edge</strong> (defined from kicks before the match):</p>
 <table>
 <thead>
@@ -563,7 +563,7 @@ $$</p>
 <p><strong>The leak.</strong> Defining the established taker from the whole season (the player with the most attempts for the team that season, later kicks included) gives 83.00% (2,259) vs 71.63% (1,276), a gap of +11.37 pp [+8.48, +14.31]. Much of that is likely the outcome leaking into the label (a taker who misses can lose the job); only the before-the-kick definition is used in the model.</p>
 <p><strong>Repeatability.</strong> Across 126 takers with at least 10 kicks (2,091 kicks), the split-half correlation is −0.04; the Spearman-Brown reliability is <strong>−0.08, 95% CI [−0.47, 0.18]</strong>. Over samples of this size, a taker's conversion record carries no detectable information about his other kicks.</p>
 <h3>4.6 Per-league replication</h3>
-<p>Per-league treatment cells (n = 10–23) leave each test severely underpowered, and individual verdicts are noisy:</p>
+<p>Per-league treatment cells run from 86 to 128 penalties, enough to describe but not to rank leagues:</p>
 <table>
 <thead>
 <tr>
@@ -577,50 +577,50 @@ $$</p>
 </thead>
 <tbody>
 <tr>
-<td>Premier League</td>
-<td style="text-align: right;">91.30% (23)</td>
-<td style="text-align: right;">79.63% (599)</td>
-<td style="text-align: right;">+1.375</td>
-<td style="text-align: right;">0.915</td>
-<td style="text-align: right;">1.000</td>
+<td>Serie A</td>
+<td style="text-align: right;">74.77% (111)</td>
+<td style="text-align: right;">79.19% (716)</td>
+<td style="text-align: right;">−1.055</td>
+<td style="text-align: right;">0.146</td>
+<td style="text-align: right;">0.728</td>
 </tr>
 <tr>
 <td>La Liga</td>
-<td style="text-align: right;">55.56% (18)</td>
-<td style="text-align: right;">77.37% (716)</td>
-<td style="text-align: right;">−2.167</td>
-<td style="text-align: right;">0.015</td>
-<td style="text-align: right;">0.076</td>
+<td style="text-align: right;">73.11% (119)</td>
+<td style="text-align: right;">77.56% (615)</td>
+<td style="text-align: right;">−1.054</td>
+<td style="text-align: right;">0.146</td>
+<td style="text-align: right;">0.728</td>
 </tr>
 <tr>
-<td>Serie A</td>
-<td style="text-align: right;">80.00% (15)</td>
-<td style="text-align: right;">78.57% (812)</td>
-<td style="text-align: right;">+0.134</td>
-<td style="text-align: right;">0.553</td>
+<td>Premier League</td>
+<td style="text-align: right;">85.71% (126)</td>
+<td style="text-align: right;">78.63% (496)</td>
+<td style="text-align: right;">+1.778</td>
+<td style="text-align: right;">0.962</td>
 <td style="text-align: right;">1.000</td>
 </tr>
 <tr>
 <td>Bundesliga</td>
-<td style="text-align: right;">60.00% (10)</td>
-<td style="text-align: right;">79.83% (575)</td>
-<td style="text-align: right;">−1.539</td>
-<td style="text-align: right;">0.062</td>
-<td style="text-align: right;">0.247</td>
+<td style="text-align: right;">79.07% (86)</td>
+<td style="text-align: right;">79.56% (499)</td>
+<td style="text-align: right;">−0.104</td>
+<td style="text-align: right;">0.459</td>
+<td style="text-align: right;">1.000</td>
 </tr>
 <tr>
 <td>Ligue 1</td>
-<td style="text-align: right;">84.62% (13)</td>
-<td style="text-align: right;">79.71% (754)</td>
-<td style="text-align: right;">+0.437</td>
-<td style="text-align: right;">0.669</td>
+<td style="text-align: right;">79.69% (128)</td>
+<td style="text-align: right;">79.81% (639)</td>
+<td style="text-align: right;">−0.032</td>
+<td style="text-align: right;">0.487</td>
 <td style="text-align: right;">1.000</td>
 </tr>
 </tbody>
 </table>
-<p>La Liga clears p &lt; 0.05 in the predicted direction before adjustment; after Holm's correction for five tests, no league does. One nominally significant league in five is not unusual under pure noise. The pooled test is the only inference to take seriously.</p>
+<p>No league clears α = 0.05, before or after Holm's correction for five tests. The pooled test is the only inference to take seriously.</p>
 <h3>4.7 2×2 matrix (context)</h3>
-<p>The treatment is one of the four cells in a 2×2 of (GK conceded the foul) × (taker was the fouled player):</p>
+<p>The treatment is the top row of a 2×2 of (GK conceded the foul) × (taker was the fouled player):</p>
 <table>
 <thead>
 <tr>
@@ -631,9 +631,9 @@ $$</p>
 </thead>
 <tbody>
 <tr>
-<td>Taker = the player who was fouled</td>
-<td><strong>75.95% (n=79)</strong> ◀ treatment</td>
-<td>79.02% (n=491)</td>
+<td>Taker = the player who was fouled (treatment)</td>
+<td><strong>75.95% (n=79)</strong></td>
+<td><strong>79.02% (n=491)</strong></td>
 </tr>
 <tr>
 <td>Taker = not the fouled player (incl. handballs)</td>
@@ -642,7 +642,7 @@ $$</p>
 </tr>
 </tbody>
 </table>
-<p>The three control cells cluster tightly, from 78.33% to 79.02%; the treatment cell sits 3.01 pp below the pooled control. The 2×2 makes the comparison transparent but does not change the inference.</p>
+<p>Three cells cluster tightly; the keeper-foul cell sits lower, on far fewer kicks.</p>
 <h3>4.8 Descriptive context</h3>
 <p>Across all 4,110 penalties (loose filter), conversion by season ranges from 72.59% (2017-2018) to 80.79% (2021-2022). The lowest season sits clearly below the others; it is dropped in one sensitivity check (§4.4), and the adjusted model includes season fixed effects.</p>
 <hr />
@@ -655,7 +655,7 @@ $$</p>
 </ul>
 <h3>Who should care</h3>
 <ul>
-<li><strong>Managers (match-day decisions): Exploratory.</strong> No case yet for taking the ball off a fouled player: −3.0 pp, plausibly anywhere from −13.6 to +5.2. The interval comfortably includes zero and the equivalence test fails, so the data support neither a rule to hand the ball over nor a rule that he keeps it.</li>
+<li><strong>Managers (match-day decisions): Moderate.</strong> The foul alone is no reason to take the ball off him: −0.4 pp, plausibly anywhere from −4.2 to +3.1. The gap sits inside ±5 pp, survives the controls and holds against every alternative group. It is not Strong because the margin was set after the analysis and because the players in the data chose to take the kick.</li>
 <li><strong>Coaches (training &amp; tactics): Exploratory.</strong> Being the team's established taker adds little: +1.7 pp over other takers (−1.3 to +4.7), higher in 4 of 5 leagues. The interval includes zero.</li>
 <li><strong>Clubs (recruitment): Moderate.</strong> Don't pay for a penalty record: split-half reliability of −0.08 (95% CI −0.47 to 0.18) across 126 takers. The upper bound rules out a strongly repeatable conversion rate over samples of this size; it rests on one method and one dataset, hence Moderate.</li>
 <li><strong>Agents: no defensible claim</strong> from this study.</li>
@@ -663,20 +663,21 @@ $$</p>
 <hr />
 <h2>6. Limitations</h2>
 <ul>
-<li><strong>Power is the binding constraint.</strong> At a treatment-cell n of 79 and a control rate around 79%, the minimum detectable effect at α=0.05 one-tailed and 80% power is about 12.6 percentage points. A real 3–5 pp effect would usually fail to reject under this design. A null result here is not evidence <em>against</em> the theory: it is consistent with both no effect and a moderate effect the data cannot resolve.</li>
-<li><strong>Equivalence margins chosen after the analysis.</strong> The ±5 pp and ±10 pp margins (§3.3) were set once the results were known, so the equivalence tests are yardsticks rather than pre-registered tests. Neither margin is passed, so the choice does not flatter the result.</li>
-<li><strong>Taker selection is only partly controlled.</strong> The model accounts for the taker's status, record and experience before the kick, but not for what the bench sees on the day: confidence, a knock, who asked for the ball.</li>
+<li><strong>Taking it is a choice.</strong> A player who was really shaken may have handed the ball over, so the treatment group holds players who felt able to take it. The result is no reason to push the ball on someone who does not want it. The model accounts for the taker's status, record and experience before the kick, but not for what the bench sees on the day: confidence, a knock, who asked for the ball.</li>
+<li><strong>Small effects can hide.</strong> The minimum detectable effect at α = 0.05 one-tailed and 80% power is 4.85 pp. A real drop of a point or two would usually go unseen.</li>
+<li><strong>Keeper fouls are not settled.</strong> On 79 kicks the minimum detectable effect is about 12.6 pp.</li>
+<li><strong>Equivalence margins chosen after the analysis.</strong> The ±5 pp and ±10 pp margins (§3.3) were set once results were known, so the equivalence tests are yardsticks rather than pre-registered tests.</li>
 <li><strong>No score-state / time controls.</strong> Conversion rates might vary by minute or scoreline; the player-match table carries neither.</li>
 <li><strong>No goalkeeper effect.</strong> Some goalkeepers save more penalties than others; the facing goalkeeper is not modelled.</li>
-<li><strong>Heterogeneous control.</strong> The primary control pools penalties with no recorded fouled player (handballs, unrecorded fouls), which are not the same bench decision; §4.4 shows the result does not depend on it.</li>
+<li><strong>Heterogeneous control.</strong> The primary control pools penalties with no recorded fouled player (handballs, unrecorded fouls), which are not the same bench decision; §4.4 shows the result does not depend on them.</li>
 <li><strong>Unlinked penalties.</strong> 575 of the 4,110 penalties cannot be tied to one taker, fouled player and conceder, almost all because one team took two or more in the match. If those penalties differ systematically, the linked sample is not fully representative.</li>
-<li><strong>No injury observation.</strong> "Hurt taker" is the theoretical mechanism, but the dataset does not record whether the fouled player was actually injured or merely fouled. The treatment cell is therefore an <em>intent-to-treat</em> approximation of the mechanism.</li>
+<li><strong>No injury observation.</strong> The dataset records who was fouled, not whether he was injured or rattled, so the treatment only approximates the mechanism behind the saying.</li>
 <li><strong>FBref attribution edge cases.</strong> Some <code>PKcon</code> allocations in goal-mouth scrambles depend on FBref's labelling and could carry small measurement error.</li>
 </ul>
 <hr />
 <h2>7. Conclusion</h2>
-<p>The bench-decision question (<em>should the fouled player take the penalty himself?</em>) does not get a clean answer from the available data. The point estimate moves the way the theory predicts (−3.01 pp), every alternative control group and the adjusted model land in the same place, and the binding constraint is the size of the treatment cell, not the test design. A follow-up that pools additional seasons (or extends to other leagues with comparable data) would change the conclusion only by changing n; the analytical framing is in place.</p>
-<p>For now, the practical takeaway is conservative: there is no clear data warrant either to override the fouled player who wants to take it himself, or to insist that he does. The verdict is "not yet detectable", not "false".</p>
+<p>The old saying does not show up in the data. Players who take the penalty they won convert 78.60%, everyone else 78.95% (−0.36 pp), and every alternative control group, the adjusted model and the within-player comparison are compatible with no difference. A drop bigger than about 3.6 pp is unlikely; a smaller one could still be there. Whether the goalkeeper's own foul changes the picture needs more kicks than the 79 available.</p>
+<p>The practical takeaway: if he wants the ball and would be trusted with it on any other day, the foul alone is no reason to take it off him.</p>
 <hr />
 <h2>References</h2>
 <ol>

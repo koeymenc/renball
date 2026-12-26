@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-25T15:38:28.991830+00:00",
+  "generated_at": "2026-12-26T17:35:42.206679+00:00",
   "metadata": {
     "leagues": [
       {
@@ -60,8 +60,8 @@
         "attempts": 0
       }
     },
-    "treatment_n_by_league_min": 10,
-    "treatment_n_by_league_max": 23,
+    "treatment_n_by_league_min": 86,
+    "treatment_n_by_league_max": 128,
     "season_rate_min": {
       "season": "2017-2018",
       "attempts": 540,
@@ -207,34 +207,35 @@
   "primary": {
     "label": "Top 5 (pooled)",
     "treatment": {
-      "attempts": 79,
-      "conversions": 60,
-      "misses": 19,
-      "rate": 75.95,
-      "ci_lo": 65.46,
-      "ci_hi": 84.03,
-      "label": "GK fouled the taker (hurt-taker cell)"
+      "attempts": 570,
+      "conversions": 448,
+      "misses": 122,
+      "rate": 78.6,
+      "ci_lo": 75.04,
+      "ci_hi": 81.77,
+      "label": "Fouled player took it himself"
     },
     "control": {
-      "attempts": 3456,
-      "conversions": 2729,
-      "misses": 727,
-      "rate": 78.96,
-      "ci_lo": 77.57,
-      "ci_hi": 80.29,
-      "label": "All other penalties (3 cells pooled)"
+      "attempts": 2965,
+      "conversions": 2341,
+      "misses": 624,
+      "rate": 78.95,
+      "ci_lo": 77.45,
+      "ci_hi": 80.38,
+      "label": "All other penalties"
     },
     "test": {
-      "z_stat": -0.6493,
-      "p_value": 0.258068,
+      "z_stat": -0.1918,
+      "p_value": 0.423939,
       "significant_at_05": false,
-      "rate_diff_pp": -3.01,
-      "diff_ci_lo": -13.58,
-      "diff_ci_hi": 5.18,
+      "rate_diff_pp": -0.358,
+      "diff_ci_lo": -4.19,
+      "diff_ci_hi": 3.15,
       "alternative": "smaller (one-tailed)",
-      "mde_pp": 12.55
+      "mde_pp": 4.85,
+      "goals_short": 2
     },
-    "question": "When the goalkeeper fouls the player who then takes the penalty, is the conversion rate lower than otherwise?",
+    "question": "When the fouled player takes the penalty himself, is the conversion rate lower than otherwise?",
     "h0": "Treatment and control have the same conversion rate.",
     "h1_alt": "Treatment conversion rate is LOWER than control (one-tailed).",
     "pooled": {
@@ -249,88 +250,88 @@
       {
         "label": "Serie A",
         "treatment": {
-          "attempts": 15,
-          "conversions": 12,
-          "misses": 3,
-          "rate": 80.0,
-          "ci_lo": 54.81,
-          "ci_hi": 92.95
+          "attempts": 111,
+          "conversions": 83,
+          "misses": 28,
+          "rate": 74.77,
+          "ci_lo": 65.96,
+          "ci_hi": 81.93
         },
         "control": {
-          "attempts": 812,
-          "conversions": 638,
-          "misses": 174,
-          "rate": 78.57,
-          "ci_lo": 75.62,
-          "ci_hi": 81.26
+          "attempts": 716,
+          "conversions": 567,
+          "misses": 149,
+          "rate": 79.19,
+          "ci_lo": 76.06,
+          "ci_hi": 82.0
         },
         "test": {
-          "z_stat": 0.1337,
-          "p_value": 0.553168,
+          "z_stat": -1.0553,
+          "p_value": 0.145645,
           "significant_at_05": false,
-          "rate_diff_pp": 1.43,
-          "diff_ci_lo": -23.9,
-          "diff_ci_hi": 14.71,
+          "rate_diff_pp": -4.4152,
+          "diff_ci_lo": -13.67,
+          "diff_ci_hi": 3.4,
           "alternative": "smaller (one-tailed)",
-          "p_holm": 1.0
+          "p_holm": 0.728
         },
         "code": "SERIEA"
       },
       {
         "label": "La Liga",
         "treatment": {
-          "attempts": 18,
-          "conversions": 10,
-          "misses": 8,
-          "rate": 55.56,
-          "ci_lo": 33.72,
-          "ci_hi": 75.44
+          "attempts": 119,
+          "conversions": 87,
+          "misses": 32,
+          "rate": 73.11,
+          "ci_lo": 64.51,
+          "ci_hi": 80.26
         },
         "control": {
-          "attempts": 716,
-          "conversions": 554,
-          "misses": 162,
-          "rate": 77.37,
-          "ci_lo": 74.17,
-          "ci_hi": 80.29
+          "attempts": 615,
+          "conversions": 477,
+          "misses": 138,
+          "rate": 77.56,
+          "ci_lo": 74.1,
+          "ci_hi": 80.68
         },
         "test": {
-          "z_stat": -2.1672,
-          "p_value": 0.015108,
-          "significant_at_05": true,
-          "rate_diff_pp": -21.81,
-          "diff_ci_lo": -43.85,
-          "diff_ci_hi": -1.68,
+          "z_stat": -1.0537,
+          "p_value": 0.146006,
+          "significant_at_05": false,
+          "rate_diff_pp": -4.4517,
+          "diff_ci_lo": -13.6,
+          "diff_ci_hi": 3.49,
           "alternative": "smaller (one-tailed)",
-          "p_holm": 0.076
+          "p_holm": 0.728
         },
         "code": "LALIGA"
       },
       {
         "label": "Premier League",
         "treatment": {
-          "attempts": 23,
-          "conversions": 21,
-          "misses": 2,
-          "rate": 91.3,
-          "ci_lo": 73.2,
-          "ci_hi": 97.58
+          "attempts": 126,
+          "conversions": 108,
+          "misses": 18,
+          "rate": 85.71,
+          "ci_lo": 78.55,
+          "ci_hi": 90.77
         },
         "control": {
-          "attempts": 599,
-          "conversions": 477,
-          "misses": 122,
-          "rate": 79.63,
-          "ci_lo": 76.22,
-          "ci_hi": 82.66
+          "attempts": 496,
+          "conversions": 390,
+          "misses": 106,
+          "rate": 78.63,
+          "ci_lo": 74.81,
+          "ci_hi": 82.01
         },
         "test": {
-          "z_stat": 1.3749,
-          "p_value": 0.915422,
+          "z_stat": 1.7777,
+          "p_value": 0.962271,
           "significant_at_05": false,
-          "rate_diff_pp": 11.67,
-          "diff_ci_lo": -6.68,
-          "diff_ci_hi": 18.82,
+          "rate_diff_pp": 7.0853,
+          "diff_ci_lo": -0.84,
+          "diff_ci_hi": 13.42,
           "alternative": "smaller (one-tailed)",
           "p_holm": 1.0
         },
@@ -339,64 +340,119 @@
       {
         "label": "Bundesliga",
         "treatment": {
-          "attempts": 10,
-          "conversions": 6,
-          "misses": 4,
-          "rate": 60.0,
-          "ci_lo": 31.27,
-          "ci_hi": 83.18
+          "attempts": 86,
+          "conversions": 68,
+          "misses": 18,
+          "rate": 79.07,
+          "ci_lo": 69.32,
+          "ci_hi": 86.33
         },
         "control": {
-          "attempts": 575,
-          "conversions": 459,
-          "misses": 116,
-          "rate": 79.83,
-          "ci_lo": 76.35,
-          "ci_hi": 82.9
+          "attempts": 499,
+          "conversions": 397,
+          "misses": 102,
+          "rate": 79.56,
+          "ci_lo": 75.8,
+          "ci_hi": 82.87
         },
         "test": {
-          "z_stat": -1.5393,
-          "p_value": 0.061862,
+          "z_stat": -0.1038,
+          "p_value": 0.458666,
           "significant_at_05": false,
-          "rate_diff_pp": -19.83,
-          "diff_ci_lo": -48.72,
-          "diff_ci_hi": 3.61,
+          "rate_diff_pp": -0.4894,
+          "diff_ci_lo": -10.78,
+          "diff_ci_hi": 7.69,
           "alternative": "smaller (one-tailed)",
-          "p_holm": 0.247
+          "p_holm": 1.0
         },
         "code": "BUNDESLIGA"
       },
       {
         "label": "Ligue 1",
         "treatment": {
-          "attempts": 13,
-          "conversions": 11,
-          "misses": 2,
-          "rate": 84.62,
-          "ci_lo": 57.77,
-          "ci_hi": 95.67
+          "attempts": 128,
+          "conversions": 102,
+          "misses": 26,
+          "rate": 79.69,
+          "ci_lo": 71.9,
+          "ci_hi": 85.74
         },
         "control": {
-          "attempts": 754,
-          "conversions": 601,
-          "misses": 153,
-          "rate": 79.71,
-          "ci_lo": 76.69,
-          "ci_hi": 82.42
+          "attempts": 639,
+          "conversions": 510,
+          "misses": 129,
+          "rate": 79.81,
+          "ci_lo": 76.53,
+          "ci_hi": 82.74
         },
         "test": {
-          "z_stat": 0.4369,
-          "p_value": 0.668894,
+          "z_stat": -0.0321,
+          "p_value": 0.487208,
           "significant_at_05": false,
-          "rate_diff_pp": 4.91,
-          "diff_ci_lo": -22.08,
-          "diff_ci_hi": 16.37,
+          "rate_diff_pp": -0.1247,
+          "diff_ci_lo": -8.44,
+          "diff_ci_hi": 6.77,
           "alternative": "smaller (one-tailed)",
           "p_holm": 1.0
         },
         "code": "LIGUE1"
       }
     ]
+  },
+  "keeper": {
+    "label": "Keeper fouled the taker",
+    "treatment": {
+      "attempts": 79,
+      "conversions": 60,
+      "misses": 19,
+      "rate": 75.95,
+      "ci_lo": 65.46,
+      "ci_hi": 84.03
+    },
+    "control": {
+      "attempts": 2965,
+      "conversions": 2341,
+      "misses": 624,
+      "rate": 78.95,
+      "ci_lo": 77.45,
+      "ci_hi": 80.38
+    },
+    "test": {
+      "z_stat": -0.6458,
+      "p_value": 0.259201,
+      "significant_at_05": false,
+      "rate_diff_pp": -3.0051,
+      "diff_ci_lo": -13.59,
+      "diff_ci_hi": 5.21,
+      "alternative": "smaller (one-tailed)",
+      "mde_pp": 12.6
+    },
+    "same_foul": {
+      "key": "gk_other",
+      "label": "Same goalkeeper foul, someone else took it",
+      "short": "Same GK foul, other taker",
+      "note": "",
+      "treatment": {
+        "attempts": 79,
+        "conversions": 60,
+        "misses": 19,
+        "rate": 75.95,
+        "ci_lo": 65.46,
+        "ci_hi": 84.03
+      },
+      "control": {
+        "attempts": 203,
+        "conversions": 159,
+        "misses": 44,
+        "rate": 78.33,
+        "ci_lo": 72.16,
+        "ci_hi": 83.44
+      },
+      "diff_pp": -2.38,
+      "ci_lo": -14.04,
+      "ci_hi": 7.79,
+      "p_one": 0.334
+    }
   },
   "matrix": {
     "rows": [
@@ -441,7 +497,7 @@
       {
         "row": "won",
         "col": "ngk",
-        "is_treatment": false,
+        "is_treatment": true,
         "label": "Outfielder fouled, fouled player took the penalty",
         "attempts": 491,
         "conversions": 388,
@@ -459,34 +515,34 @@
     ]
   },
   "robustness": {
-    "p_two_tailed": 0.516,
+    "p_two_tailed": 0.848,
     "tost": {
       "margin_pp": 5.0,
-      "ci90_lo": -11.77,
-      "ci90_hi": 4.05,
-      "p_tost": 0.341,
-      "equivalent": false,
-      "smallest_margin_pp": 11.8
+      "ci90_lo": -3.55,
+      "ci90_hi": 2.61,
+      "p_tost": 0.007,
+      "equivalent": true,
+      "smallest_margin_pp": 3.6
     },
     "tost_secondary": {
       "margin_pp": 10.0,
-      "ci90_lo": -11.77,
-      "ci90_hi": 4.05,
-      "p_tost": 0.075,
-      "equivalent": false,
-      "smallest_margin_pp": 11.8
+      "ci90_lo": -3.55,
+      "ci90_hi": 2.61,
+      "p_tost": 0.0,
+      "equivalent": true,
+      "smallest_margin_pp": 3.6
     },
     "bayes": {
       "prior": "Beta(1, 1) on each conversion rate",
       "draws": 400000,
-      "p_lower_pct": 76.8,
-      "p_drop_beyond_margin_pct": 37.4,
-      "p_inside_margin_pct": 59.8,
+      "p_lower_pct": 58.7,
+      "p_drop_beyond_margin_pct": 0.9,
+      "p_inside_margin_pct": 99.0,
       "secondary_margin_pp": 10.0,
-      "p_drop_beyond_secondary_pct": 9.8,
-      "median_pp": -3.42,
-      "cri_lo": -13.65,
-      "cri_hi": 5.16
+      "p_drop_beyond_secondary_pct": 0.0,
+      "median_pp": -0.41,
+      "cri_lo": -4.19,
+      "cri_hi": 3.16
     },
     "adjusted": {
       "label": "Adjusted for taker status, record, experience, home/away, league and season",
@@ -494,19 +550,19 @@
       "formula": "scored ~ treat + established + record + experience + home + C(league) + C(season)",
       "n": 3535,
       "n_takers": 822,
-      "gap_pp": -3.25,
-      "gap_lo": -12.6,
-      "gap_hi": 5.63,
+      "gap_pp": -0.26,
+      "gap_lo": -3.63,
+      "gap_hi": 3.25,
       "boot_resamples": 1000,
       "shrink_k": 20,
       "terms": [
         {
           "term": "treat",
-          "label": "GK fouled the taker (treatment)",
-          "odds_ratio": 0.83,
-          "or_lo": 0.5,
-          "or_hi": 1.38,
-          "p_two": 0.474
+          "label": "Fouled player took it himself (treatment)",
+          "odds_ratio": 0.98,
+          "or_lo": 0.8,
+          "or_hi": 1.21,
+          "p_two": 0.882
         },
         {
           "term": "established",
@@ -514,23 +570,23 @@
           "odds_ratio": 1.07,
           "or_lo": 0.86,
           "or_hi": 1.34,
-          "p_two": 0.535
+          "p_two": 0.544
         },
         {
           "term": "record",
           "label": "Prior conversion record (shrunk, logit)",
           "odds_ratio": 0.76,
-          "or_lo": 0.47,
+          "or_lo": 0.46,
           "or_hi": 1.25,
-          "p_two": 0.279
+          "p_two": 0.276
         },
         {
           "term": "experience",
           "label": "Prior penalties taken (log)",
           "odds_ratio": 1.1,
           "or_lo": 0.99,
-          "or_hi": 1.22,
-          "p_two": 0.086
+          "or_hi": 1.23,
+          "p_two": 0.085
         },
         {
           "term": "home",
@@ -538,10 +594,22 @@
           "odds_ratio": 1.07,
           "or_lo": 0.91,
           "or_hi": 1.26,
-          "p_two": 0.418
+          "p_two": 0.421
         }
       ]
     },
+    "same_taker": {
+      "label": "Same players, compared with themselves",
+      "short": "Same players, both kinds",
+      "n_takers": 220,
+      "n_self": 464,
+      "n_other": 1078,
+      "boot_resamples": 5000,
+      "gap_pp": -1.95,
+      "gap_lo": -6.63,
+      "gap_hi": 2.77
+    },
+    "n_recovered": 183,
     "controls": [
       {
         "key": "all",
@@ -549,77 +617,25 @@
         "short": "Primary: all other penalties",
         "note": "",
         "treatment": {
-          "attempts": 79,
-          "conversions": 60,
-          "misses": 19,
-          "rate": 75.95,
-          "ci_lo": 65.46,
-          "ci_hi": 84.03
+          "attempts": 570,
+          "conversions": 448,
+          "misses": 122,
+          "rate": 78.6,
+          "ci_lo": 75.04,
+          "ci_hi": 81.77
         },
         "control": {
-          "attempts": 3456,
-          "conversions": 2729,
-          "misses": 727,
-          "rate": 78.96,
-          "ci_lo": 77.57,
-          "ci_hi": 80.29
+          "attempts": 2965,
+          "conversions": 2341,
+          "misses": 624,
+          "rate": 78.95,
+          "ci_lo": 77.45,
+          "ci_hi": 80.38
         },
-        "diff_pp": -3.01,
-        "ci_lo": -13.58,
-        "ci_hi": 5.18,
-        "p_one": 0.258
-      },
-      {
-        "key": "gk_other",
-        "label": "Same goalkeeper foul, someone else took it",
-        "short": "Same GK foul, other taker",
-        "note": "isolates who takes it: the foul is the same",
-        "treatment": {
-          "attempts": 79,
-          "conversions": 60,
-          "misses": 19,
-          "rate": 75.95,
-          "ci_lo": 65.46,
-          "ci_hi": 84.03
-        },
-        "control": {
-          "attempts": 203,
-          "conversions": 159,
-          "misses": 44,
-          "rate": 78.33,
-          "ci_lo": 72.16,
-          "ci_hi": 83.44
-        },
-        "diff_pp": -2.38,
-        "ci_lo": -14.04,
-        "ci_hi": 7.79,
-        "p_one": 0.334
-      },
-      {
-        "key": "ngk_won",
-        "label": "Fouled player took it, but an outfielder fouled him",
-        "short": "Self-taker, outfielder foul",
-        "note": "isolates the goalkeeper: the taker was fouled in both",
-        "treatment": {
-          "attempts": 79,
-          "conversions": 60,
-          "misses": 19,
-          "rate": 75.95,
-          "ci_lo": 65.46,
-          "ci_hi": 84.03
-        },
-        "control": {
-          "attempts": 491,
-          "conversions": 388,
-          "misses": 103,
-          "rate": 79.02,
-          "ci_lo": 75.2,
-          "ci_hi": 82.39
-        },
-        "diff_pp": -3.07,
-        "ci_lo": -14.09,
-        "ci_hi": 5.86,
-        "p_one": 0.268
+        "diff_pp": -0.36,
+        "ci_lo": -4.19,
+        "ci_hi": 3.15,
+        "p_one": 0.424
       },
       {
         "key": "no_handballs",
@@ -627,25 +643,51 @@
         "short": "No handballs in control",
         "note": "drops handballs and unrecorded fouls from the control",
         "treatment": {
-          "attempts": 79,
-          "conversions": 60,
-          "misses": 19,
-          "rate": 75.95,
-          "ci_lo": 65.46,
-          "ci_hi": 84.03
+          "attempts": 570,
+          "conversions": 448,
+          "misses": 122,
+          "rate": 78.6,
+          "ci_lo": 75.04,
+          "ci_hi": 81.77
         },
         "control": {
-          "attempts": 2590,
-          "conversions": 2050,
-          "misses": 540,
-          "rate": 79.15,
-          "ci_lo": 77.54,
-          "ci_hi": 80.67
+          "attempts": 2099,
+          "conversions": 1662,
+          "misses": 437,
+          "rate": 79.18,
+          "ci_lo": 77.39,
+          "ci_hi": 80.86
         },
-        "diff_pp": -3.2,
-        "ci_lo": -13.8,
-        "ci_hi": 5.04,
-        "p_one": 0.245
+        "diff_pp": -0.58,
+        "ci_lo": -4.52,
+        "ci_hi": 3.06,
+        "p_one": 0.381
+      },
+      {
+        "key": "ngk_only",
+        "label": "Outfielder fouls and handballs only",
+        "short": "Without keeper fouls",
+        "note": "drops every penalty the goalkeeper gave away",
+        "treatment": {
+          "attempts": 491,
+          "conversions": 388,
+          "misses": 103,
+          "rate": 79.02,
+          "ci_lo": 75.2,
+          "ci_hi": 82.39
+        },
+        "control": {
+          "attempts": 2762,
+          "conversions": 2182,
+          "misses": 580,
+          "rate": 79.0,
+          "ci_lo": 77.44,
+          "ci_hi": 80.48
+        },
+        "diff_pp": 0.02,
+        "ci_lo": -4.07,
+        "ci_hi": 3.73,
+        "p_one": 0.504
       }
     ],
     "samples": [
@@ -655,25 +697,25 @@
         "short": "Without 2017-2018",
         "note": "",
         "treatment": {
-          "attempts": 69,
-          "conversions": 54,
-          "misses": 15,
-          "rate": 78.26,
-          "ci_lo": 67.18,
-          "ci_hi": 86.36
+          "attempts": 482,
+          "conversions": 384,
+          "misses": 98,
+          "rate": 79.67,
+          "ci_lo": 75.85,
+          "ci_hi": 83.02
         },
         "control": {
-          "attempts": 2999,
-          "conversions": 2394,
-          "misses": 605,
-          "rate": 79.83,
-          "ci_lo": 78.35,
-          "ci_hi": 81.22
+          "attempts": 2586,
+          "conversions": 2064,
+          "misses": 522,
+          "rate": 79.81,
+          "ci_lo": 78.22,
+          "ci_hi": 81.32
         },
-        "diff_pp": -1.57,
-        "ci_lo": -12.73,
-        "ci_hi": 6.67,
-        "p_one": 0.374
+        "diff_pp": -0.15,
+        "ci_lo": -4.25,
+        "ci_hi": 3.56,
+        "p_one": 0.471
       },
       {
         "key": "established_only",
@@ -681,25 +723,25 @@
         "short": "Established takers only",
         "note": "",
         "treatment": {
-          "attempts": 28,
-          "conversions": 23,
-          "misses": 5,
-          "rate": 82.14,
-          "ci_lo": 64.41,
-          "ci_hi": 92.12
+          "attempts": 173,
+          "conversions": 135,
+          "misses": 38,
+          "rate": 78.03,
+          "ci_lo": 71.29,
+          "ci_hi": 83.56
         },
         "control": {
-          "attempts": 1057,
-          "conversions": 850,
-          "misses": 207,
-          "rate": 80.42,
-          "ci_lo": 77.92,
-          "ci_hi": 82.7
+          "attempts": 912,
+          "conversions": 738,
+          "misses": 174,
+          "rate": 80.92,
+          "ci_lo": 78.24,
+          "ci_hi": 83.34
         },
-        "diff_pp": 1.72,
-        "ci_lo": -16.15,
-        "ci_hi": 12.01,
-        "p_one": 0.59
+        "diff_pp": -2.89,
+        "ci_lo": -10.05,
+        "ci_hi": 3.25,
+        "p_one": 0.19
       },
       {
         "key": "other_only",
@@ -707,32 +749,58 @@
         "short": "Other takers only",
         "note": "",
         "treatment": {
-          "attempts": 44,
-          "conversions": 32,
-          "misses": 12,
-          "rate": 72.73,
-          "ci_lo": 58.15,
-          "ci_hi": 83.65
+          "attempts": 320,
+          "conversions": 257,
+          "misses": 63,
+          "rate": 80.31,
+          "ci_lo": 75.61,
+          "ci_hi": 84.3
         },
         "control": {
-          "attempts": 1864,
-          "conversions": 1470,
-          "misses": 394,
-          "rate": 78.86,
-          "ci_lo": 76.95,
-          "ci_hi": 80.66
+          "attempts": 1588,
+          "conversions": 1245,
+          "misses": 343,
+          "rate": 78.4,
+          "ci_lo": 76.31,
+          "ci_hi": 80.35
         },
-        "diff_pp": -6.13,
-        "ci_lo": -20.82,
-        "ci_hi": 4.96,
-        "p_one": 0.163
+        "diff_pp": 1.91,
+        "ci_lo": -3.18,
+        "ci_hi": 6.41,
+        "p_one": 0.777
+      },
+      {
+        "key": "multi",
+        "label": "Adding clear cases from matches with 2+ penalties (no handballs)",
+        "short": "Adding multi-penalty matches",
+        "note": "",
+        "treatment": {
+          "attempts": 578,
+          "conversions": 455,
+          "misses": 123,
+          "rate": 78.72,
+          "ci_lo": 75.2,
+          "ci_hi": 81.86
+        },
+        "control": {
+          "attempts": 2274,
+          "conversions": 1804,
+          "misses": 470,
+          "rate": 79.33,
+          "ci_lo": 77.62,
+          "ci_hi": 80.95
+        },
+        "diff_pp": -0.61,
+        "ci_lo": -4.48,
+        "ci_hi": 2.97,
+        "p_one": 0.373
       }
     ],
     "established": {
       "definition": "took the most penalties for this team before this match (ties and a team's first penalty excluded)",
-      "share_treatment_pct": 35.4,
-      "share_control_pct": 30.6,
-      "n_treatment_established": 28,
+      "share_treatment_pct": 30.4,
+      "share_control_pct": 30.8,
+      "n_treatment_established": 173,
       "status_counts": {
         "other": 1908,
         "established": 1085,
@@ -910,11 +978,11 @@
       "sb_lo": -0.47,
       "sb_hi": 0.18
     },
-    "holm_min_p": 0.076,
+    "holm_min_p": 0.728,
     "n_tests_per_league": 5
   },
   "takeaways": {
-    "intro": "79 penalties where the goalkeeper fouled the taker can't settle the bench question either way. What the data can say:",
+    "intro": "570 penalties taken by the fouled player himself, against 2,965 others. What a club can use:",
     "coaches": [
       {
         "text": "Being the team's established taker adds little: **+1.7 pp** over other takers (\u22121.3 to +4.7).",
@@ -924,9 +992,9 @@
     ],
     "managers": [
       {
-        "text": "No case yet for taking the ball off a fouled player: **\u22123.0 pp**, plausibly anywhere from \u221213.6 to +5.2.",
-        "evidence": "exploratory",
-        "basis": "n = 79 vs 3,456 penalties \u00b7 p = 0.26 \u00b7 \u22123.25 pp after controls"
+        "text": "The foul alone is no reason to take the ball off him: **\u22120.4 pp**, plausibly anywhere from \u22124.2 to +3.1.",
+        "evidence": "moderate",
+        "basis": "n = 570 vs 2,965 penalties \u00b7 inside \u00b15 pp (p = 0.007) \u00b7 \u22120.26 pp after controls"
       }
     ],
     "clubs": [
