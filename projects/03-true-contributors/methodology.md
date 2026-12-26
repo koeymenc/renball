@@ -31,7 +31,7 @@ Four evaluable parts:
 
 **Scope:** the top 5 leagues, 2017-18 to 2023-24 (seven seasons). The Eredivisie, which Project 02's value model also uses, is left out of the boards so that every player is compared within the same five leagues the award check covers.
 
-**Where the data ends:** 2023-24. The SCA2 data end there because the source discontinued them, so the study can't be extended to later seasons with the same method. Ages and the "young players" board refer to 30 June 2024.
+**Where the data ends:** 2023-24. The SCA2 data end there too, and FBref removed its advanced data in January 2026, so the study can't be extended to later seasons from the same source. Ages and the "young players" board refer to 30 June 2024.
 
 **Sample:** 12,599 matches with a usable shot table and no goal of unknown minute; 34,054 goals; 6,566 players with minutes, 4,167 of them with at least 900. SCA1 is recorded for 94.3% of goals and SCA2 for 78.3% (77.7% to 79.1% in every season); the scorer is his own SCA1 on 10.4% of goals.
 
@@ -209,8 +209,8 @@ Best adjusted rate by position: forwards Messi (0.813), midfielders Kevin De Bru
 
 ### Who should care
 
-- **Clubs (Strong):** rank on adjusted rates, not raw per-90s: 5 of the raw top 10 drop out once short careers are allowed for. Basis: 4,167 players, position priors, season-to-season r = 0.69.
-- **Clubs (Strong):** EP per 90 repeats (r = 0.69); how decisive a player's goals look barely does (r = 0.17). Pay for involvement.
+- **Clubs (Moderate):** rank on adjusted rates, not raw per-90s: 5 of the raw top 10 drop out once short careers are allowed for. Basis: 4,167 players, position priors, season-to-season r = 0.69. Moderate because the adjusted rate has not been tested against the raw rate on the next season.
+- **Clubs (Moderate):** EP per 90 repeats (r = 0.69); how decisive a player's goals look barely does (r = 0.17). Look at involvement first. Moderate because the correlation mixes the player with his club.
 - **Agents (Moderate):** a pre-assist habit is partly real (SCA2 share r = 0.38, 352 season pairs, SCA2 recorded on 78.3% of goals).
 - **Agents (Exploratory):** awards follow box scores: the goals-plus-assists leader matched 17 of 33 winners, the model 12; five different awards, a count rather than a test.
 - **Coaches, managers:** no defensible claim from this study. It prices outcomes; it says nothing about how to train or change a match.
@@ -222,12 +222,13 @@ Best adjusted rate by position: forwards Messi (0.813), midfielders Kevin De Bru
 1. **Prices, not causes.** Goal values come from what teams at that score went on to do; they say how much a goal mattered, not how hard it was.
 2. **Three roles only.** Scorer, SCA1 and SCA2 are credited; defending, pressing, off-ball runs and earlier build-up earn nothing, so defenders and goalkeepers are undervalued by design.
 3. **No team or league adjustment.** Players at high-scoring clubs get more involvements (the team share shows how much ran through them, nothing is subtracted); goal prices are pooled over six leagues.
-4. **SCA2 coverage.** Missing for 21.7% of goals, and the data end in 2023-24 because the source discontinued it.
+4. **SCA2 coverage.** Missing for 21.7% of goals, and the data end in 2023-24; FBref has since removed its advanced data.
 5. **Normal prior.** It pulls genuine outliers in too hard; the order at the top is robust, the level is conservative.
 6. **Independent draws.** Plausible ranks carry each player's own noise, not the shared uncertainty of the goal prices.
 7. **Own goals.** Goals in matches with an own goal (8.1%) keep a slightly mispriced value.
 8. **Awards.** Five awards with different voters and one winner per season; a reality check, not a test.
-9. **Weights.** The 40/35/25 split is a judgement, which is why it is a check and not the headline.
+9. **Penalties.** A scored penalty is priced like any other goal, which lifts regular takers; there is no ranking without penalties yet.
+10. **Weights.** The 40/35/25 split is a judgement, which is why it is a check and not the headline.
 
 ---
 

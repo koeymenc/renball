@@ -104,7 +104,7 @@ def slide_data(prs, d):
     lines = [
         f"FBref match pages, {q['first_season']} to {q['last_season']}: Premier League, La Liga, Serie A, Bundesliga, "
         f"Ligue 1. Shot tables, official scores, every player's minutes, position and age per match.",
-        f"The data end in {q['last_season']}: the SCA2 data end there because the source discontinued them.",
+        f"The data end in {q['last_season']}: FBref removed its advanced data in January 2026.",
         f"Players told apart by birth date ({q['namesakes']} shared names); minutes from the same matches as the goals.",
     ]
     y = R.BODY_TOP + 1.95
@@ -331,7 +331,7 @@ def slide_limitations(prs, d):
             "Prices, not causes: a goal's value says how much it mattered, not how hard it was.",
             "Three roles only: defending, pressing and off-ball runs earn nothing; keepers and defenders are undervalued.",
             "No team or league adjustment: players at high-scoring clubs get more involvements.",
-            f"SCA2 missing for {fx(q['sca2_missing_pct'], 1)}% of goals; the data end in {q['last_season']} (source discontinued).",
+            f"SCA2 missing for {fx(q['sca2_missing_pct'], 1)}% of goals; the data end in {q['last_season']} (FBref has since removed it).",
             "A normal prior pulls true outliers in too hard; plausible ranks ignore shared price uncertainty.",
         ],
         eyebrow="LIMITATIONS",

@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Not All Goals Are Equal · Renball</title>
 <meta name="description" content="An expected-points model that prices every goal by the minute it was scored and the score it changed, estimated from every minute of every match across six top-flight leagues and seven seasons.">
+<link rel="canonical" href="https://renball.com/projects/02-points-by-gamestate/analysis.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Renball">
+<meta property="og:title" content="Not All Goals Are Equal">
+<meta property="og:description" content="A late go-ahead goal is worth 2.05× an early one. What every goal is worth, by score and minute.">
+<meta property="og:url" content="https://renball.com/projects/02-points-by-gamestate/analysis.html">
+<meta property="og:image" content="https://renball.com/assets/og/02.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Not All Goals Are Equal">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@renball">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -914,7 +928,7 @@
       `${top.player} leads (${sgn2(top.premium)} EP).`;
     document.getElementById('premium-text-2').innerHTML =
       `Now the honest part. Only <strong>${ps.ci_above_zero}</strong> of those ${fmt(ps.eligible)} players have an ` +
-      `interval clearly above zero, fewer than the ~${ps.expected_by_chance_each_side} you'd expect from chance alone. ` +
+      `interval clearly above zero, about what chance alone gives. ` +
       `The top ten's intervals overlap almost completely. More players sit clearly <em>below</em> zero ` +
       `(${ps.ci_below_zero}): their goals come early more often (${fmt(pl.negative_premium_first30_pct, 1)}% in the ` +
       `first half hour, against ${fmt(pl.all_first30_pct, 1)}% for everyone), and early goals are cheaper. That is ` +
@@ -968,6 +982,8 @@
     `<strong>Eredivisie gaps.</strong> ${fmt(ere.failed)} of its ${fmt(ere.matches)} matches have no usable data.`,
     `<strong>Every goal counts as one.</strong> A tap-in and a thirty-yard strike move the score equally; nothing here ` +
       `says how hard the chance was.`,
+    `<strong>Penalties count as goals.</strong> A scored penalty is priced like any other goal, which lifts regular ` +
+      `takers on the player boards. There is no version without penalties yet.`,
     `<strong>"Assist" is SCA1.</strong> FBref's first shot-creating action also counts dribbles, fouls drawn and the ` +
       `scorer's own actions; ${fmt(at.unassisted)} goals have none recorded.`,
     `<strong>Fifteen-minute windows.</strong> A goal in the 76th and the 94th minute share a window; stoppage time ` +

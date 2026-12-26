@@ -576,13 +576,13 @@ def takeaways_from(p: dict) -> dict:
         "clubs": [
             {"text": (f"Rank adjusted rates, not raw per-90s: **{b['raw_top10_dropped']}** of the raw top 10 are "
                       f"short careers that drop out."),
-             "evidence": "strong",
-             "basis": f"{p['quality']['players_eligible']:,} players · empirical Bayes by position"},
+             "evidence": "moderate",
+             "basis": f"{p['quality']['players_eligible']:,} players · next season not tested yet"},
             {"text": (f"EP per 90 repeats (r = **{fx(rep['p90']['r'])}**); decisive-looking goals barely do "
-                      f"(r = {fx(rep['ep_per_inv']['r'])}). Pay for involvement."),
-             "evidence": "strong",
+                      f"(r = {fx(rep['ep_per_inv']['r'])}). Look at involvement first."),
+             "evidence": "moderate",
              "basis": (f"95% CI {fx(rep['p90']['lo'])}–{fx(rep['p90']['hi'])} and "
-                       f"{fx(rep['ep_per_inv']['lo'])}–{fx(rep['ep_per_inv']['hi'])}")},
+                       f"{fx(rep['ep_per_inv']['lo'])}–{fx(rep['ep_per_inv']['hi'])} · club effect not split out")},
         ],
         "agents": [
             {"text": (f"A pre-assist habit is partly real: the SCA2 share repeats (r = **{fx(rep['sca2_share']['r'])}**). "

@@ -32,7 +32,7 @@ Requires `RENBALL_MATCH_DATA_PATH` (per-league match pickles, Project 02's sourc
 
 ## Scope
 
-Top 5 leagues only (the Eredivisie, used by Project 02's value model, is left out of the boards so every player is compared within the leagues the award check covers). The data end in 2023-24: the SCA2 data end there because the source discontinued them.
+Top 5 leagues only (the Eredivisie, used by Project 02's value model, is left out of the boards so every player is compared within the leagues the award check covers). The data end in 2023-24: the SCA2 data end there too, and FBref removed its advanced data in January 2026.
 
 ## Live on
 

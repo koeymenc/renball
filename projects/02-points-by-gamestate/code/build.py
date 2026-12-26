@@ -810,7 +810,7 @@ def takeaways_from(p: dict) -> dict:
         ],
         "clubs": [
             {"text": (f"Don't pay for 'clutch': only **{ps['ci_above_zero']}** of {ps['eligible']:,} players scored at "
-                      f"clearly better-than-average times, fewer than chance (~{ps['expected_by_chance_each_side']})."),
+                      f"clearly better-than-average times, about what chance gives."),
              "evidence": "moderate",
              "basis": (f"{ps['min_involvements']}+ goal involvements · bootstrap intervals · "
                        f"repeatability not tested")},

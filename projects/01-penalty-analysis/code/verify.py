@@ -32,6 +32,8 @@ import renball_verify as V  # noqa: E402
 
 ALLOW = [
     # (r"\b85th minute", "illustrative minute in the hook, not a data claim"),
+    (r"\b835 Bundesliga penalties|\b72\.6%|\b74\.6%", "published figures of Kuß, Kluttig and Stoll, cited with a link"),
+    (r"\b(?:1993|2005)\b", "years covered by the cited study"),
 ]
 
 ANCHORS = [

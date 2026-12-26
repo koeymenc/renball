@@ -21,6 +21,10 @@ When a goalkeeper fouls a player in the box, the fouled player frequently takes 
 - **H₀:** conversion_treatment = conversion_control
 - **H₁:** conversion_treatment < conversion_control &nbsp;&nbsp; *(one-tailed)*
 
+### Earlier work
+
+Kuß, Kluttig and Stoll tested the German saying that the fouled player should not take the penalty himself on 835 Bundesliga penalties (August 1993 to February 2005). The fouled player scored 72.6% of his kicks and other takers 74.6%; neither the raw nor the adjusted comparison found a link. They counted a foul by any opponent. This study covers five leagues and isolates fouls by the goalkeeper.
+
 ### Why one-tailed
 
 The theory underpinning the test is directional. The taker has just been fouled (typically a body collision that left them on the ground) and is presumed physically jarred and emotionally agitated. The goalkeeper, having committed the foul that elevated their save into a high-leverage situation, is presumed maximally focused. Both mechanisms point the same way: conversion *down*. A two-tailed test would split α between an upward effect (which the theory does not predict) and the downward effect (which it does), reducing power against the prediction of interest. A one-tailed test directs the entire α=0.05 region to the predicted side. The two-tailed p-value is reported alongside (§4.1).
@@ -299,6 +303,7 @@ For now, the practical takeaway is conservative: there is no clear data warrant 
 5. Schuirmann, D. J. (1987). *A comparison of the two one-sided tests procedure and the power approach for assessing the equivalence of average bioavailability.* Journal of Pharmacokinetics and Biopharmaceutics.
 6. Holm, S. (1979). *A simple sequentially rejective multiple test procedure.* Scandinavian Journal of Statistics.
 7. Cameron, A. C., Gelbach, J. B. & Miller, D. L. (2008). *Bootstrap-based improvements for inference with clustered errors.* Review of Economics and Statistics.
+8. Kuß, O., Kluttig, A. & Stoll, O. *The fouled player should not take the penalty himself.* Conference abstract, GMDS 2006. https://gmds2006.imise.uni-leipzig.de/Abstracts/29.pdf
 
 ---
 

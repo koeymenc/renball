@@ -8,7 +8,7 @@
 
 ## Abstract
 
-A goal's worth depends on the scoreline it changes and on when it comes. This study prices every goal from a team-minute model of expected final points: for each goal difference and 15-minute window, the average points won by teams that spent a minute in that state, estimated from 2,377,080 team-minutes in 13,206 matches across six top-flight leagues (2017-2018 to 2023-2024). A goal's value is the state it creates minus the state it ends, in the same window. The go-ahead goal from level is worth 0.733 expected points in the first 15 minutes and 1.507 in the last 15: **2.05× (95% CI 1.94–2.18)**. The ratio holds in every league (1.85× to 2.31×), on seasons the model never saw, and when the matches with missing own goals are put back (2.03×). Out of sample, the time-aware model predicts results better than a time-blind one (Brier score 0.481 vs 0.496 on 2022-2023 and 2023-2024). Level in the last 15 minutes, a goal for is worth 1.58× what a goal against costs. Player rankings by expected points collected are led by Messi, Salah, Lewandowski, Kane and Mbappé in a statistical tie. A *timing premium* (the value gained from when a player's goals came, scorelines held fixed) is clearly above zero for only 17 of 1,090 players, fewer than chance alone would produce.
+A goal's worth depends on the scoreline it changes and on when it comes. This study prices every goal from a team-minute model of expected final points: for each goal difference and 15-minute window, the average points won by teams that spent a minute in that state, estimated from 2,377,080 team-minutes in 13,206 matches across six top-flight leagues (2017-2018 to 2023-2024). A goal's value is the state it creates minus the state it ends, in the same window. The go-ahead goal from level is worth 0.733 expected points in the first 15 minutes and 1.507 in the last 15: **2.05× (95% CI 1.94–2.18)**. The ratio holds in every league (1.85× to 2.31×), on seasons the model never saw, and when the matches with missing own goals are put back (2.03×). Out of sample, the time-aware model predicts results better than a time-blind one (Brier score 0.481 vs 0.496 on 2022-2023 and 2023-2024). Level in the last 15 minutes, a goal for is worth 1.58× what a goal against costs. Player rankings by expected points collected are led by Messi, Salah, Lewandowski, Kane and Mbappé in a statistical tie. A *timing premium* (the value gained from when a player's goals came, scorelines held fixed) is clearly above zero for only 17 of 1,090 players, about what chance alone produces.
 
 ---
 
@@ -102,7 +102,7 @@ The model is re-fitted on 2017-2018 to 2021-2022 only and used to predict the fi
 - **EP collected:** the sum of a player's credits at their time-aware values.
 - **Timing premium:** for each credit, its time-aware value minus the average time-aware value of all goals with the same scoreline change; summed per player. It measures what a player gained from *when* his goals came, holding the scorelines fixed. (Raw time-aware minus time-blind EP is not used for this: most goals from level come early, when they are worth less than the time-blind average, so the raw difference drifts below zero with volume and penalises prolific players.) Players with at least 20 goal involvements.
 - **EP per 90:** EP collected ÷ minutes played × 90, at least 900 minutes.
-- **Intervals** for all three come from the same match bootstrap: each resample re-weights the player's matches and re-prices every goal. Under no real differences in timing, about one player in forty would show an interval wholly above zero by chance, and as many below.
+- **Intervals** for all three come from the same match bootstrap: each resample re-weights the player's matches and re-prices every goal. Under no real differences in timing, a symmetric interval would sit wholly above zero for one player in forty and wholly below for as many. These intervals are not symmetric: a few late goals are worth far more than the rest, so by chance fewer players land above zero and more land below. `code/check_timing_null.py` simulates this.
 
 ### 3.8 Robustness
 
@@ -239,7 +239,7 @@ The top five are within 2.66 EP of each other with overlapping intervals: a stat
 | 9 | Jorge Molina | Getafe | 64 | +3.29 | +0.41 to +6.56 |
 | 10 | Felipe Caicedo | Lazio | 40 | +3.10 | −0.22 to +6.55 |
 
-Of 1,090 eligible players, **17** have an interval wholly above zero, fewer than the ~27 expected by chance alone, and 88 wholly below. The negative group's involvements come earlier than average (33.8% in the first 30 minutes vs 27.1% for all involvements), when goals are cheaper. The top ten's intervals overlap almost completely; recomputed from model-sample matches only, 8 of the ten remain. The premium describes a record; whether it repeats season to season is not tested.
+Of 1,090 eligible players, **17** have an interval wholly above zero, about what chance alone produces (§3.7), and 88 wholly below. The negative group's involvements come earlier than average (33.8% in the first 30 minutes vs 27.1% for all involvements), when goals are cheaper. The top ten's intervals overlap almost completely; recomputed from model-sample matches only, 8 of the ten remain. The premium describes a record; whether it repeats season to season is not tested.
 
 **EP per 90 (at least 900 minutes; 4,300 players):**
 
@@ -272,7 +272,7 @@ Four of the top ten played under 3,000 minutes, and their intervals are the wide
 
 - **Managers (match-day decisions): Moderate.** Level after 75': a goal for is worth 1.51 EP, a goal against costs 0.96; the upside is 1.58× the downside (95% CI 1.56–1.60, every league). And 1–0 up after 75': conceding costs 1.51 EP, a second goal adds 0.31. The values themselves would rate Strong; the label is Moderate because the decision they suggest (take more risk when level late, less when ahead) depends on what a tactical change does to the chances of scoring and conceding, which these data don't measure.
 - **Coaches (training & tactics): Exploratory.** The last 15 minutes deliver 1.64× the expected points of the first 15 (95% CI 1.54–1.76). Whether training time should follow is a question this study raises, not one it answers.
-- **Clubs (recruitment): Moderate.** Don't pay for "clutch": only 17 of 1,090 players scored at clearly better-than-average times, fewer than chance (~27). One method on one dataset, and season-to-season repeatability is not tested, hence Moderate.
+- **Clubs (recruitment): Moderate.** Don't pay for "clutch": only 17 of 1,090 players scored at clearly better-than-average times, about what chance gives. One method on one dataset, and season-to-season repeatability is not tested, hence Moderate.
 - **Agents: no defensible claim** from this study.
 
 ---
@@ -284,9 +284,10 @@ Four of the top ten played under 3,000 minutes, and their intervals are the wide
 3. **Own goals missing.** 1,154 matches are excluded from the value model because the shot table lacks their own goals; the inclusive version changes the headline from 2.05× to 2.03×. Players' goals in those matches still count on the boards, priced on the shot-table scoreline.
 4. **Eredivisie coverage.** 307 of 2,068 Eredivisie matches have no usable data.
 5. **Every goal counts as one.** No expected-goals weighting: a tap-in and a long-range strike move the score equally.
-6. **"Assist" is SCA1.** FBref's first shot-creating action also counts dribbles, fouls drawn and the scorer's own actions; 2,251 goals have no SCA1. SCA2 is not credited here (Project 03 does).
-7. **Fifteen-minute windows.** A 76th- and a 94th-minute goal share a window; stoppage time folds into minutes 45 and 90. League differences in the values are not tested.
-8. **Players.** Timing premiums and per-90 rates are not tested for repeatability; per-90 rates are not shrunk. Identity relies on name + birth date from FBref's age field; a player whose name is spelled differently across matches would be split.
+6. **Penalties count as goals.** A scored penalty is priced like any other goal, which lifts regular takers on the player boards; there is no version without penalties yet.
+7. **"Assist" is SCA1.** FBref's first shot-creating action also counts dribbles, fouls drawn and the scorer's own actions; 2,251 goals have no SCA1. SCA2 is not credited here (Project 03 does).
+8. **Fifteen-minute windows.** A 76th- and a 94th-minute goal share a window; stoppage time folds into minutes 45 and 90. League differences in the values are not tested.
+9. **Players.** Timing premiums and per-90 rates are not tested for repeatability; per-90 rates are not shrunk. Identity relies on name + birth date from FBref's age field; a player whose name is spelled differently across matches would be split.
 
 ---
 

@@ -5,6 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The True Contributors · Renball</title>
 <meta name="description" content="Who adds the most expected points per 90 minutes in Europe's top 5 leagues, once every goal is priced by the scoreline and minute it changed and shared with the players who made it, and once luck and short careers are allowed for.">
+<link rel="canonical" href="https://renball.com/projects/03-true-contributors/analysis.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Renball">
+<meta property="og:title" content="The True Contributors">
+<meta property="og:description" content="Who adds the most expected points per 90, and how sure can any ranking be?">
+<meta property="og:url" content="https://renball.com/projects/03-true-contributors/analysis.html">
+<meta property="og:image" content="https://renball.com/assets/og/03.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The True Contributors">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@renball">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -520,7 +534,7 @@
     `date, so namesakes stay separate; minutes come from the same matches as the goals.`;
   document.getElementById('end-text').textContent =
     `the data stop with the ${q.last_season} season. The SCA2 data (who made the pass before the assist) end there ` +
-    `because the source discontinued them, so later seasons can't be added with this method. Ages and "young" ` +
+    `too, and FBref removed its advanced data in January 2026, so later seasons can't be added from the same source. Ages and "young" ` +
     `refer to 30 June 2024.`;
   document.getElementById('unit-text').textContent =
     `the goal for credits; the player over all seven seasons for the boards; the player-league-season for the award ` +
@@ -913,13 +927,15 @@
       `Goal prices are pooled over six leagues.`,
     `<strong>SCA2 is missing for ${V('$.quality.sca2_missing_pct', fmt(q.sca2_missing_pct, 1))}% of goals.</strong> ` +
       `FBref records it for ${V('$.quality.sca2_pct', fmt(q.sca2_pct, 1))}% of goals, and the data end in ` +
-      `${q.last_season} because the source discontinued it.`,
+      `${q.last_season}; FBref has since removed its advanced data.`,
     `<strong>The shrinkage assumes a bell curve.</strong> A normal prior pulls true outliers in a little too hard: ` +
       `${lead.player}'s adjusted ${V('$.board.top[0].theta', f3(lead.theta))} sits at the bottom of his measured range ` +
       `(${V('$.board.top[0].p90_lo', f3(lead.p90_lo))}–${V('$.board.top[0].p90_hi', f3(lead.p90_hi))}). The order at the ` +
       `top is unaffected; the level is conservative.`,
     `<strong>Plausible ranks treat players as independent.</strong> They carry each player's own noise, not the ` +
       `shared uncertainty of the goal prices, which moves everyone together.`,
+    `<strong>Penalties count as goals.</strong> A scored penalty is priced like any other goal, which lifts regular ` +
+      `takers. There is no ranking without penalties yet.`,
     `<strong>Own goals.</strong> They are missing from the shot table, so in matches with one the running score is ` +
       `wrong after it; ${V('$.quality.goals_og_matches_pct', fmt(q.goals_og_matches_pct, 1))}% of goals come from such ` +
       `matches and keep their (slightly mispriced) value here, as in Project 02.`,

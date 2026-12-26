@@ -74,7 +74,7 @@ def slide_tldr(prs, d):
          f"first 15 (95% CI {fx(op['lo'])}–{fx(op['hi'])}). Level late, the upside is {fx(lv['ratio'])}× the downside."),
         ("THE PLAYERS",
          f"No \"clutch\" signal: only {ps['ci_above_zero']} of {n(ps['eligible'])} players scored at clearly "
-         f"better-than-average times, fewer than chance."),
+         f"better-than-average times, about what chance gives."),
     ]
     y = R.BODY_TOP
     for label, body in rows:
@@ -336,7 +336,7 @@ def slide_premium(prs, d):
     rows = [(f"{p['player']} · {p['team']}", p["premium"], p["premium_lo"], p["premium_hi"]) for p in pl["top_premium"]]
     _forest(prs, "Clutch? Not beyond *chance*", "TIMING PREMIUM", rows, "EP above the same goals at average times",
             f"Only {ps['ci_above_zero']} of {n(ps['eligible'])} players ({ps['min_involvements']}+ involvements) clearly "
-            f"above zero; chance alone gives ~{ps['expected_by_chance_each_side']}.", zero=True)
+            f"above zero, about what chance alone gives.", zero=True)
 
 
 def slide_per90(prs, d):

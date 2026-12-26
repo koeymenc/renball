@@ -3678,13 +3678,13 @@
     "clubs": [
       {
         "text": "Rank adjusted rates, not raw per-90s: **5** of the raw top 10 are short careers that drop out.",
-        "evidence": "strong",
-        "basis": "4,167 players · empirical Bayes by position"
+        "evidence": "moderate",
+        "basis": "4,167 players · next season not tested yet"
       },
       {
-        "text": "EP per 90 repeats (r = **0.69**); decisive-looking goals barely do (r = 0.17). Pay for involvement.",
-        "evidence": "strong",
-        "basis": "95% CI 0.67–0.71 and 0.11–0.23"
+        "text": "EP per 90 repeats (r = **0.69**); decisive-looking goals barely do (r = 0.17). Look at involvement first.",
+        "evidence": "moderate",
+        "basis": "95% CI 0.67–0.71 and 0.11–0.23 · club effect not split out"
       }
     ],
     "agents": [
