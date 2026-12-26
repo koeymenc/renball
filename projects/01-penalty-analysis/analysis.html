@@ -288,7 +288,7 @@
   <p>Context before the test: conversion rates across the five leagues cluster tightly in the high 70s. League of origin is not a major source of variation in penalty conversion.</p>
   <div class="chart-wrap">
     <canvas id="chart-by-league" height="320"></canvas>
-    <div class="chart-caption">All matches with at least one penalty event (loose filter). Dots: conversion rate; lines: 95% Wilson intervals. Hover for the exact interval.</div>
+    <div class="chart-caption">All matches with at least one penalty event (loose filter). Dots: conversion rate; lines: 95% Wilson intervals. Hover or tap for the exact interval.</div>
   </div>
 </section>
 
@@ -297,7 +297,7 @@
   <p id="season-text">[loading]</p>
   <div class="chart-wrap">
     <canvas id="chart-by-season" height="300"></canvas>
-    <div class="chart-caption">All matches with at least one penalty event. Dots: conversion rate; lines: 95% Wilson intervals. Hover for the exact interval.</div>
+    <div class="chart-caption">All matches with at least one penalty event. Dots: conversion rate; lines: 95% Wilson intervals. Hover or tap for the exact interval.</div>
   </div>
 </section>
 
@@ -732,7 +732,7 @@
   // ─── Dot-and-interval charts (no bars on a truncated axis, CLAUDE.md §5) ───
   // rows: [{label, v, lo, hi, color?, sub?}] → a dot at the estimate, a line for its 95% interval.
   function dotInterval(canvasId, rows, opts) {
-    const labels = rows.map(r => (narrow ? wrap(r.label, 12) : r.label.split('\n')));
+    const labels = rows.map(r => (narrow ? wrap(r.short || r.label, r.wrapAt || 12) : r.label.split('\n')));
     return new Chart(document.getElementById(canvasId), {
       type: 'bar',
       data: { labels, datasets: [{ data: rows.map(r => [r.lo, r.hi]),
@@ -742,12 +742,12 @@
         plugins: {
           title: { display: true, text: opts.title },
           legend: { display: false },
-          tooltip: { callbacks: { label: (ctx) => opts.tip(rows[ctx.dataIndex]) } },
+          tooltip: { callbacks: { title: (items) => rows[items[0].dataIndex].label.replace('\n', ' '), label: (ctx) => opts.tip(rows[ctx.dataIndex]) } },
         },
         scales: {
           y: { ...RENBALL_HELPERS.niceRange(rows.flatMap(r => [r.lo, r.hi]), { padding: 2 }), ticks: { stepSize: 5 },
                title: { display: true, text: opts.yTitle || 'Conversion rate (%)' } },
-          x: { ticks: { maxRotation: 0, autoSkip: false } },
+          x: { ticks: { maxRotation: 0, autoSkip: false, ...(narrow ? { font: { family: C.tokens.mono, size: 9 } } : {}) } },
         },
       },
       plugins: [{
@@ -774,7 +774,9 @@
   }
 
   // ─── Chart: by league (descriptive) ───
-  dotInterval('chart-by-league', data.by_league.map(l => ({ label: l.label, v: l.rate, lo: l.ci_lo, hi: l.ci_hi })), {
+  // On a phone the names only fit side by side when they break over two lines
+  const LEAGUE_SHORT = { 'Bundesliga': 'Bundes- liga' };
+  dotInterval('chart-by-league', data.by_league.map(l => ({ label: l.label, short: LEAGUE_SHORT[l.label], wrapAt: 7, v: l.rate, lo: l.ci_lo, hi: l.ci_hi })), {
     title: 'Penalty conversion rate by league',
     tip: (r) => `${pct(r.v)} (95% CI ${r.lo}% to ${r.hi}%)`,
   });

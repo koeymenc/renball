@@ -98,6 +98,43 @@
   Chart.defaults.maintainAspectRatio = true;
   Chart.defaults.aspectRatio = window.matchMedia('(max-width: 600px)').matches ? 1.1 : 3;
 
+  function wrapLine(text, max) {
+    const lines = [];
+    let line = '';
+    text.split(' ').forEach((word) => {
+      if (line.trim() && (line + ' ' + word).length > max) { lines.push(line); line = word; }
+      else line = line ? line + ' ' + word : word;
+    });
+    return lines.concat(line);
+  }
+
+  // Touch screens: a finger can't hit a 5px interval line, so a tap picks the nearest
+  // row or column. Scatter plots keep the nearest point. Mouse behaviour is unchanged.
+  if (window.matchMedia('(pointer: coarse)').matches) {
+    Chart.register({
+      id: 'renballTouch',
+      beforeInit(chart) {
+        const scatter = chart.config.type === 'scatter';
+        chart.options.interaction = {
+          mode: 'nearest', intersect: false,
+          axis: scatter ? 'xy' : (chart.options.indexAxis || 'x'),
+        };
+        // On a phone the canvas is narrower than most tooltip lines and would cut them off
+        const tip = chart.config.options.plugins && chart.config.options.plugins.tooltip;
+        const cb = tip && tip.callbacks;
+        if (!cb || !window.matchMedia('(max-width: 600px)').matches) return;
+        ['label', 'afterLabel'].forEach((key) => {
+          const original = cb[key];
+          if (typeof original !== 'function') return;
+          cb[key] = function (ctx) {
+            const out = original.call(this, ctx);
+            return out == null ? out : [].concat(out).flatMap((line) => wrapLine(String(line), 34));
+          };
+        });
+      },
+    });
+  }
+
   // Layout breathing room
   Chart.defaults.layout = Chart.defaults.layout || {};
   Chart.defaults.layout.padding = { top: 4, right: 8, bottom: 0, left: 4 };

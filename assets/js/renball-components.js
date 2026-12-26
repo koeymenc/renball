@@ -17,6 +17,10 @@
         <div class="slide-viewer" data-renball="slide-viewer" data-src="slides.pdf"></div>
       Mounted automatically on DOMContentLoaded.
 
+   3. Phone helpers, mounted automatically:
+        - a "swipe" hint above any table wrapper that is wider than the screen
+        - on touch screens, tapping a table cell shows the details a mouse sees on hover
+
    Audience + evidence definitions mirror assets/slides/renball_slide_master.py
    (AUDIENCES / EVIDENCE) — keep the two in sync.
    ───────────────────────────────────────────────── */
@@ -215,7 +219,50 @@
     }
   }
 
+  // ── Phone helpers ──
+  function mountSwipeHints() {
+    if (!('ResizeObserver' in window)) return;
+    document.querySelectorAll('.table-scroll, .svt-wrap, .grid-wrap').forEach((wrap) => {
+      const hint = document.createElement('div');
+      hint.className = 'swipe-hint';
+      hint.textContent = 'Swipe the table to see more \u2192';
+      hint.hidden = true;
+      wrap.before(hint);
+      const update = () => { hint.hidden = wrap.scrollWidth <= wrap.clientWidth + 2; };
+      const ro = new ResizeObserver(update);
+      ro.observe(wrap);
+      if (wrap.firstElementChild) ro.observe(wrap.firstElementChild);
+    });
+  }
+
+  function mountCellTaps() {
+    if (!window.matchMedia('(hover: none)').matches) return;
+    let tip = null, open = null;
+    const close = () => { if (tip) tip.hidden = true; open = null; };
+    document.addEventListener('click', (e) => {
+      const cell = e.target.closest('td[title], th[title]');
+      if (!cell || cell === open) { close(); return; }
+      if (!tip) {
+        tip = document.createElement('div');
+        tip.className = 'cell-tip';
+        tip.setAttribute('role', 'status');
+        document.body.appendChild(tip);
+      }
+      open = cell;
+      tip.textContent = cell.title;
+      tip.hidden = false;
+      const r = cell.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      const left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, document.documentElement.clientWidth - w - 12));
+      const top = r.top - h - 8 > 0 ? r.top - h - 8 : r.bottom + 8;
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+    });
+    window.addEventListener('scroll', close, { passive: true, capture: true });
+  }
+
   function autoMount() {
+    mountSwipeHints();
+    mountCellTaps();
     document.querySelectorAll('[data-renball="slide-viewer"]').forEach(mountSlideViewer);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', autoMount);

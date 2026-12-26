@@ -325,7 +325,7 @@
   <p id="bin-text">[loading]</p>
   <div class="chart-wrap">
     <canvas id="chart-ep-by-bin"></canvas>
-    <div class="chart-caption">Every goal in the model sample at its own value, summed by the 15-minute window it was scored in. Hover for the transitions that contribute most.</div>
+    <div class="chart-caption">Every goal in the model sample at its own value, summed by the 15-minute window it was scored in. Hover or tap for the transitions that contribute most.</div>
   </div>
 </section>
 
@@ -557,7 +557,7 @@
       `The foundation. Read across a row and you see time working on a scoreline: a one-goal lead is worth ` +
       `${f2(st.lead_early)} points in the first 15 minutes and ${f2(st.lead_late)} in the last 15; level drifts from ` +
       `${f2(st.level_early)} to ${f2(st.level_late)}; one down sinks from ${f2(st.behind_early)} to ${f2(st.behind_late)}. ` +
-      `Hover any cell for its interval.`;
+      `Hover or tap any cell for its interval.`;
     document.getElementById('svt-caption').textContent =
       `Expected final points (3·win + 1·draw) of a team at that goal difference during that window, averaged over every ` +
       `team-minute in it. "m" = matches the state occurred in; faded cells: fewer than ${meta.params.sparse_matches}. ` +
@@ -631,7 +631,7 @@
     document.getElementById('heatmap-caption').textContent =
       `Rows: goal difference before → after, for the scoring team (−4 to +4 shown; the rest in the dashboard). Columns: ` +
       `minute window. Value = state after minus state before. Faded cells: fewer than ${meta.params.sparse_matches} ` +
-      `matches. Hover for the interval and the number of goals.`;
+      `matches. Hover or tap for the interval and the number of goals.`;
   })();
 
   // Whisker plugin: draws dataset.ci = [[lo, hi], …] on vertical bars
@@ -673,6 +673,7 @@
         ],
       },
       options: {
+        aspectRatio: narrow ? 0.8 : 3,
         plugins: {
           title: { display: true, text: 'EP per goal, by minute window' },
           tooltip: { callbacks: { label: (ctx) => {
@@ -727,7 +728,7 @@
       `against would cost.`;
     document.getElementById('gs-caption').textContent =
       `Each cell: value of scoring the next goal ÷ cost of conceding it, with both in EP underneath (for / against). Above 1: more to gain ` +
-      `than to lose. Hover for the 95% interval of the ratio.`;
+      `than to lose. Hover or tap for the 95% interval of the ratio.`;
     document.getElementById('gs-caveat').innerHTML =
       `<strong>What this doesn't say.</strong> These are prices, not a playbook. They tell you what the next goal is worth ` +
       `either way; they don't measure how much a change of shape or a striker off the bench moves the chance of scoring ` +

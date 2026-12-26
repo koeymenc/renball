@@ -2,6 +2,7 @@
    1. Hero: a night pitch, almost dark. The ball carries the light, so the lines appear where the play goes.
       The passing moves are illustrative, not match data.
    2. Cards: a soft light on the border that follows the pointer.
+   On touch screens the hero light follows the finger and fades after it lifts.
    Everything stands still for visitors who prefer reduced motion. */
 (function () {
   'use strict';
@@ -306,5 +307,20 @@
       pointer.ta = 1;
     }, { passive: true });
     hero.addEventListener('pointerleave', () => { pointer.ta = 0; });
+  } else {
+    // Passive listeners, so scrolling is never blocked
+    let fadeOut = 0;
+    const touch = e => {
+      const t = e.touches[0], r = canvas.getBoundingClientRect();
+      clearTimeout(fadeOut);
+      pointer.tx = t.clientX - r.left; pointer.ty = t.clientY - r.top;
+      if (pointer.a < 0.02) { pointer.x = pointer.tx; pointer.y = pointer.ty; }
+      pointer.ta = 1;
+    };
+    const lift = () => { clearTimeout(fadeOut); fadeOut = setTimeout(() => { pointer.ta = 0; }, 900); };
+    hero.addEventListener('touchstart', touch, { passive: true });
+    hero.addEventListener('touchmove', touch, { passive: true });
+    hero.addEventListener('touchend', lift, { passive: true });
+    hero.addEventListener('touchcancel', lift, { passive: true });
   }
 })();
