@@ -6,13 +6,13 @@ This file is read by Claude Code at the start of every session. It defines all c
 
 ## 1. PROJECT OVERVIEW
 
-**Renball** is a football data research portfolio hosted at https://renball.com via GitHub Pages. The owner, Can Luca Köymen ("CK"), is a quantitative investment strategist in Zurich and Liverpool fan building Renball as his football-analytics CV, aiming for an analytics role at a professional club.
+**Renball** is a football data research portfolio hosted at https://renball.com via GitHub Pages. The owner, CK, is a quantitative investment strategist in Zurich and Liverpool fan building Renball as his football-analytics CV, aiming for an analytics role at a professional club.
 
 **The bar:** work a club's head of analytics would respect — statistical rigour, honest uncertainty, clear decisions for practitioners. CK publishes 1–2 research projects per week and builds an audience on X, so every project also ships a ready-to-post X package (§4).
 
 **Repo:** https://github.com/koeymenc/renball
 **Owner GitHub username:** koeymenc
-**Local working folder:** `C:\Users\Can Luca Köymen\OneDrive\Desktop\MONEYBALLYTICS\Website\renball\`
+**Local working folder:** `%USERPROFILE%\OneDrive\Desktop\MONEYBALLYTICS\Website\renball\`
 **New project?** Follow §4 — §4.8 has the full workflow with checkpoints. `/renball-project` (`.claude/commands/renball-project.md`, local only — `.claude/` is untracked) is a shortcut for the same steps.
 
 ---
@@ -406,8 +406,8 @@ Site updates in ~60 seconds.
 ## 10. RAW DATA HANDLING
 
 CK works with large pickle files in two source directories:
-- `C:\Users\Can Luca Köymen\OneDrive\Desktop\MONEYBALLYTICS\READY_DATA\` — aggregate / feature pickles (e.g. `MATCH_WAGES_FEATURES.pkl`, `FULL_DICT_ROWS.pkl`, `FULL_DATA_DICT.pkl`, `ALL_TEAMS_MAPPED.xlsx`).
-- `C:\Users\Can Luca Köymen\OneDrive\Desktop\MONEYBALLYTICS\DATA\MATCH_DATA\` — per-league match-event pickles `match_data_final_<league>.pkl` (Premier-League, Serie-A, Bundesliga, La-Liga, Ligue-1, Eredivisie). Files containing `CHECK` in the name are ignored.
+- `%USERPROFILE%\OneDrive\Desktop\MONEYBALLYTICS\READY_DATA\` — aggregate / feature pickles (e.g. `MATCH_WAGES_FEATURES.pkl`, `FULL_DICT_ROWS.pkl`, `FULL_DATA_DICT.pkl`, `ALL_TEAMS_MAPPED.xlsx`).
+- `%USERPROFILE%\OneDrive\Desktop\MONEYBALLYTICS\DATA\MATCH_DATA\` — per-league match-event pickles `match_data_final_<league>.pkl` (Premier-League, Serie-A, Bundesliga, La-Liga, Ligue-1, Eredivisie). Files containing `CHECK` in the name are ignored.
 
 **Rules:**
 - **Never commit raw pickle files or large datasets to the repo.** Use `.gitignore`.

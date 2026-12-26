@@ -1,6 +1,6 @@
 # Renball · Football Data Research
 
-Source of [renball.com](https://renball.com): football analytics research by Can Luca Köymen. Every project ships an editorial page, a methodology (HTML and PDF), a slide deck and, where the data supports it, an interactive dashboard. Every number on a page traces back to the project's `data/data.json`.
+Source of [renball.com](https://renball.com): football analytics research by CK. Every project ships an editorial page, a methodology (HTML and PDF), a slide deck and, where the data supports it, an interactive dashboard. Every number on a page traces back to the project's `data/data.json`.
 
 ## Projects
 

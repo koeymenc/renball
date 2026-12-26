@@ -1,6 +1,6 @@
 # Should the Fouled Player Take the Penalty Himself?: Conversion After a Goalkeeper Foul on the Taker
 
-**Author:** Can Luca Köymen
+**Author:** CK
 **Site:** [renball.com](https://renball.com)
 **Date:** October 2026
 

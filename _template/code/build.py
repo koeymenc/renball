@@ -22,7 +22,7 @@ import pickle
 from pathlib import Path
 
 # ── Config ─────────────────────────────────────────────────
-DEFAULT_DATA_PATH = r"C:\Users\Can Luca Köymen\OneDrive\Desktop\MONEYBALLYTICS\READY_DATA"
+DEFAULT_DATA_PATH = Path.home() / "OneDrive" / "Desktop" / "MONEYBALLYTICS" / "READY_DATA"
 DATA_PATH = Path(os.environ.get("RENBALL_DATA_PATH", DEFAULT_DATA_PATH))
 
 # Output: project_folder/data/data.json (relative to this script)

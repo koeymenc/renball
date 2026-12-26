@@ -1,6 +1,6 @@
 # The True Contributors: Expected Points per 90, Shared Credit and Honest Rankings
 
-**Author:** Can Luca Köymen
+**Author:** CK
 **Site:** [renball.com](https://renball.com)
 **Date:** October 2026
 

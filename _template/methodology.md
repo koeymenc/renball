@@ -1,6 +1,6 @@
 # [PROJECT TITLE]
 
-**Author:** Can Luca Köymen
+**Author:** CK
 **Site:** [renball.com](https://renball.com)
 **Date:** [Month Year]
 

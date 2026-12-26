@@ -9,7 +9,7 @@ import os
 # Defaults match CK's local layout; never hardcode user-specific paths in committed code.
 DATA_DIR = os.environ.get(
     "RENBALL_MATCH_DATA_PATH",
-    r"C:\Users\Can Luca Köymen\OneDrive\Desktop\MONEYBALLYTICS\DATA\MATCH_DATA",
+    os.path.join(os.path.expanduser("~"), "OneDrive", "Desktop", "MONEYBALLYTICS", "DATA", "MATCH_DATA"),
 )
 # OUTPUT_DIR defaults to the project folder (parent of code/), so build artefacts
 # land under projects/02-points-by-gamestate/ next to data.json / dashboard.html.
@@ -37,6 +37,6 @@ TABULATOR_JS = "https://unpkg.com/tabulator-tables@6.2.5/dist/js/tabulator.min.j
 XLSX_JS = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"
 
 # ── Branding ───────────────────────────────────────────────────────────
-ANALYST_NAME = "Can-Luca Köymen"
+ANALYST_NAME = "CK"
 BRAND_URL = "https://www.renball.com"
 BRAND_NAME = "www.renball.com"

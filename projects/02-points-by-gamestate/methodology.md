@@ -1,6 +1,6 @@
 # Not All Goals Are Equal: A Time-Aware Expected-Points Model for Goal Valuation
 
-**Author:** Can Luca Köymen
+**Author:** CK
 **Site:** [renball.com](https://renball.com)
 **Date:** October 2026
 
